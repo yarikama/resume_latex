@@ -1,0 +1,14 @@
+% bank: yarikama-com
+% yarikama.com, INFRA framing: the cluster itself, for platform, SRE and AI-infra roles.
+% Facets, at most 3 bullets in at most 4 lines (Henry's rule for project entries, 2026-11-09):
+% GitOps CI/CD (shortened), Observability merged with Alerting as Code (the 31 rules), and GPU
+% Sharing merged with Inference Under 8 GB (shortened). Zero-Downtime Migration was cut.
+% Sibling framings: yarikama-platform-swe.tex, yarikama-llm-gaie.tex, yarikama-llm-mle.tex.
+% Facts and constraints: content/bank/projects/yarikama-com.tex.
+  \resumeProjectEntry
+    {\textbf{\textcolor{RoyalBlue}{\href{https://github.com/yarikama/portfolio-back-end}{yarikama.com: Self-Hosted Platform on Kubernetes}}} $|$ \emph{k3s, Argo CD, Prometheus, vLLM}}{Jan. 2026 -- Present}
+    \resumeItemListStart
+      \resumeItem{\textbf{GitOps CI/CD:} GitHub Actions runs \textbf{347} tests and pushes the image; Argo CD rolls it out to k3s in \textbf{\textasciitilde5 min} with zero downtime}
+      \resumeItem{\textbf{Observability:} Traced SQL, Redis and LLM calls with OpenTelemetry, alongside Prometheus, Loki and \textbf{31} alert rules as code}
+      \resumeItem{\textbf{GPU Sharing:} Co-served two vLLM models on one time-sliced 8 GB GPU with fixed KV-cache budgets, and gave batch jobs a priority class that preempts both but never the database; a batch job got the GPU within \textbf{3 seconds}}
+    \resumeItemListEnd%

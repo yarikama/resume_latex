@@ -1,0 +1,16 @@
+% bank: relational-db-engine
+% Relational Database Engine -- INFRA framing: the general module plus a third, one-line bullet.
+% No \href on purpose: the repo is course solutions, and publishing them breaks course policy.
+% Facets: Storage Engine and Query Processing are relational-db-engine.tex unchanged; Query
+% Execution (shortened to one line) adds the performance angle: the B+ tree lookup on an
+% equality predicate over the indexed attribute, and selections folded into join inputs so
+% they write no temporary table. 3 bullets in 4 lines, per the project-entry rule.
+% A separate module because the general one is shared by SWE, whose page has no slack.
+% Facts and constraints: content/bank/projects/relational-db-engine.tex.
+  \resumeProjectEntry
+    {\textbf{Relational Database Engine} $|$ \emph{C++, B+ Tree, Query Optimization, TPC-H}}{Aug. 2025 -- Dec. 2025}
+    \resumeItemListStart
+      \resumeItem{\textbf{Storage Engine:} Built a C++ storage layer: an \textbf{LRU} buffer manager with pinning, paged records, and a \textbf{B+ tree} index with range scans}
+      \resumeItem{\textbf{Query Processing:} Implemented hash aggregation, a \textbf{sort-merge join} over external merge sort, and a cost-based optimizer that compiles SQL into join plans by cardinality, under which the engine completed \textbf{TPC-H} at scale factor 1}
+      \resumeItem{\textbf{Query Execution:} Used \textbf{B+ tree} lookups for indexed equality predicates and folded selections into joins to skip temp tables}
+    \resumeItemListEnd%

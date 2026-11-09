@@ -14,6 +14,7 @@ are allowed to edit**.
 ```
 general_resume/SWE/Henry_Hsu_SWE_resume.tex    -> general_resume/SWE/Henry_Hsu_Resume.pdf
 general_resume/GAIE/Henry_Hsu_GAIE_resume.tex  -> general_resume/GAIE/Henry_Hsu_Resume.pdf
+general_resume/INFRA/Henry_Hsu_INFRA_resume.tex -> general_resume/INFRA/Henry_Hsu_Resume.pdf
 applications/<company>/                        one directory per APPLICATION
   Henry_Hsu_SWE_resume_openai.tex              -> applications/openai/Henry_Hsu_Resume.pdf
   cover_letter_openai.tex                      -> cover_letter_openai.pdf
@@ -120,6 +121,19 @@ build on purpose: one that nothing rebuilds goes stale silently.
 ## Content rules
 
 - **One bullet, one point.** One line is the target, two is acceptable, three is not.
+- **A project entry gets at most 3 bullets in at most 4 lines.** Count the rendered lines
+  on the built PDF, not the source: 1 + 1 + 2 and 2 + 2 both pass, three two-line bullets
+  do not. When a bank card has more good facets than fit, merge or cut facets rather than
+  stretch the entry, so a project never outweighs the work experience above it.
+  Known exception, approved by Henry: the GAIE resume's PAPIT entry, its only project, keeps
+  3 bullets in 6 lines because the layout still reads clearly. Do not "fix" it; any other
+  exception needs his say-so.
+- **Order bullets by importance, then layout.** Within an entry, lead with the strongest
+  quantified result, and the ones the summary quotes; bullets with no number go last.
+  Where importance is close, alternate two-line and one-line bullets so the entry does not
+  read as a wall. Keep a causal order when one bullet builds on another (Google: the test
+  infrastructure, then the triage that runs on it, then the reproduction tool that extends
+  it). Reordering is free; record the reason in the module's header comment.
 - **No orphan lines.** Prefer cutting a word or two; add information only when the
   line genuinely cannot be cut further, and then add real substance, never filler.
   Never fix it with a spacing knob.
