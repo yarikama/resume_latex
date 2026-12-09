@@ -5,6 +5,8 @@ description: Tailor, build, or check Henry's LaTeX resumes. Use whenever he asks
 
 # Resume
 
+> **Repo root:** `~/Desktop/Projects/resume_latex`. Every path and command below is relative to it, so `cd` there first. This skill is also loaded through a symlink in `~/.claude/skills/`, which means it can be invoked from another directory, such as career-ops.
+
 Layout, macros and vertical rhythm are documented in `CLAUDE.md`; read it before
 touching `resumestyle.sty`. This skill covers **where things live and which copy you
 are allowed to edit**.
@@ -125,8 +127,9 @@ build on purpose: one that nothing rebuilds goes stale silently.
   on the built PDF, not the source: 1 + 1 + 2 and 2 + 2 both pass, three two-line bullets
   do not. When a bank card has more good facets than fit, merge or cut facets rather than
   stretch the entry, so a project never outweighs the work experience above it.
-  Known exception, approved by Henry: the GAIE resume's PAPIT entry, its only project, keeps
-  3 bullets in 6 lines because the layout still reads clearly. Do not "fix" it; any other
+  Former exception: the GAIE resume's PAPIT entry kept 3 bullets in 6 lines while it was the
+  only project. Since 2026-12-08 the general GAIE resume carries yarikama.com and vLLM instead
+  (Henry's call after the HireReady review), so that exception no longer applies; any new
   exception needs his say-so.
 - **Order bullets by importance, then layout.** Within an entry, lead with the strongest
   quantified result, and the ones the summary quotes; bullets with no number go last.

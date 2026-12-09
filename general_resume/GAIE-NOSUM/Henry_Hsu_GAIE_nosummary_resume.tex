@@ -1,0 +1,59 @@
+%-------------------------
+% Henry Hsu -- resume (GenAI / AI Engineer variant, no summary).
+% Candidate variant 2026-11-24: GAIE minus the summary; projects = yarikama.com (LLM
+% framing), vLLM contributions and PAPIT.
+%
+% Layout lives in resumestyle.sty. Every entry below is a module in content/;
+% this file only picks which ones appear and in what order. To retarget this
+% resume, swap an \input line -- do not paste entry bodies in here.
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+\usepackage{resumestyle}
+
+\begin{document}
+
+\input{content/shared/header}
+\vspace{\resumeHeaderGap}
+
+%----------EDUCATION----------
+\section{EDUCATION}
+\resumeEntryListStart
+  \input{content/resume/education/rice}
+  \input{content/resume/education/nycu}
+\resumeEntryListEnd
+
+%----------WORK EXPERIENCE----------
+\section{WORK EXPERIENCE}
+\resumeEntryListStart
+  \input{content/resume/experience/google-gaie-design}
+  \input{content/resume/experience/maiagent-genai-lead-owned}
+  \input{content/resume/experience/maiagent-genai-intern-rel}
+\resumeEntryListEnd
+
+%----------OPEN SOURCE----------
+\section{OPEN SOURCE}
+{\noindent\small
+\input{content/resume/open-source}
+}
+
+%----------PROJECTS----------
+\section{PROJECTS}
+\resumeEntryListStart
+  \input{content/resume/projects/yarikama-llm-gaie-compact}
+  \input{content/resume/projects/papit-token-pruning-compact}
+\resumeEntryListEnd
+
+%----------AWARDS----------
+\section{AWARDS}
+{\noindent\small
+\input{content/resume/awards}
+}
+
+%----------SKILLS----------
+\section{SKILLS}
+\begin{itemize}[leftmargin=0in, label={}]
+  \input{content/resume/skills/gaie}
+\end{itemize}
+
+\end{document}

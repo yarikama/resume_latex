@@ -1,0 +1,65 @@
+% =====================================================================================
+% BANK -- complete record of one project. NEVER \input by a resume.
+% Resume modules pick from here and carry `% bank: <id>` on line 1.
+% Notes unsafe for a public repo: content/bank/private/<id>.md (gitignored).
+% =====================================================================================
+% id:       vllm-contributions
+% title:    vLLM Open Source Contributions
+% dates:    Nov. 2026 -- Present
+% link:     https://github.com/vllm-project/vllm/pulls/yarikama (public)
+% team:     solo; each PR authored by Henry, reviewed and merged by a vLLM maintainer
+% status:   claimable
+% tech:     Python, PyTorch, NumPy, PIL, pytest, Hugging Face processors, CUDA
+% signals:  vLLM, LLM inference, multimodal, vision-language model, video input,
+%           open source, debugging, regression testing, PyTorch, NumPy, GPU
+% summary:  Bug fixes to vLLM's multimodal input path so image and video inputs in
+%           every supported container type (NumPy, PIL frames, CPU/CUDA tensors, fps
+%           lists) reach the vision-language model processors correctly.
+% verified: 2026-12-09 with gh against vllm-project/vllm: merged #68832, #68857,
+%           #69089 (2026-11-20/21), #69052, #69099 (2026-11-22), #69453 (2026-12-08),
+%           #69353 (2026-12-09); open #72309, #72697; closed unmerged #69519.
+%           Stars 98,563.
+%
+% CONSTRAINTS -- every module built from this file inherits them
+%   - Count merged PRs only. Open PRs are never claimed or counted until merged.
+%   - Regression tests landed in 4 PRs (#68832, #68857, #69089, #69453). #69052 and #69099
+%     shipped without tests: the reviewer asked for them to be removed. Never write
+%     "each PR adds tests".
+%   - #69099 was validated on CPU; never write that every PR was checked on a GPU.
+%   - The diffs are small (#69052 +6, #69099 +5/-2). Claim fixes and validation,
+%     never "built", "designed" or "implemented a feature".
+%   - Models named must appear in a merged PR: Qwen3-VL (#68832), InternVL3,
+%     Ovis2.5, Nemotron Nano VL (#69052), Muse Spark Open (#69099), Kimi-VL, Pixtral, Step3-VL (#69353); #68857 and
+%     #69089 fix the shared parser used by every video model; #69453 fixes fps
+%     handling in the shared video/jpeg loader and the GLM-GA video loader; #69353
+%     (+48/-11, no tests) accepts NumPy and tensor images in the remaining
+%     vLLM-owned processors, including Kimi-VL, Pixtral and Step3-VL.
+%   - #69519 (Molmo/Molmo2 ViT memory) was CLOSED UNMERGED 2026-12-02: its numbers (encoder peak memory
+%     -64% Molmo2, -54% Molmo; Molmo2-4B with video starts on a 24 GB GPU where main
+%     fails; max abs diff 0.0) stay out of every module until it merges, and then
+%     only as the merged PR states them.
+% -------------------------------------------------------------------------------------
+% FACET: Multimodal input fixes                 angles: open source, multimodal, LLM
+% Evidence: PRs #68832 #68857 #69089 #69052 #69099 #69453 #69353 (all merged, gh pr view)
+\resumeItem{\textbf{Multimodal Input Fixes:} Merged \textbf{7} pull requests into \textbf{vLLM} (\textbf{97K+ stars}) that fix image and video input for vision-language models including Qwen3-VL, InternVL3, Ovis2.5 and Nemotron Nano VL}
+% -------------------------------------------------------------------------------------
+% FACET: Validation                                angles: testing, debugging, rigor
+% Evidence: each PR's Validation section (base vs PR runs); tests in #68832
+%           (test_qwen3_vl.py), #68857 and #69089 (test_parse.py), #69453
+%           (tests/multimodal/media/test_video.py); CUDA tensors in
+%           #69052
+\resumeItem{\textbf{Validation:} Reproduced each bug against the unfixed code and confirmed the fix with before-and-after runs across NumPy, PIL and CPU/CUDA tensor inputs, adding regression tests to four of the PRs}
+% -------------------------------------------------------------------------------------
+% UNVERIFIED -- not claimable until sourced; no live \resumeItem below this line
+%   - #69519 encoder memory optimization (closed unmerged; never claim). Old draft:
+%     "Encoder Memory: Cut peak ViT encoder memory about 64% for Molmo2 and 54% for
+%     Molmo with identical output, freeing KV cache at startup so Molmo2-4B with video
+%     starts on a 24 GB GPU where it previously failed"
+%   - #72309, #72697 (open bugfixes, as of 2026-12-09).
+% -------------------------------------------------------------------------------------
+% INTERVIEW NOTES -- never on a page
+%   - Pattern across the fixes: the parser normalizes inputs, but model-specific
+%     processors assumed one container type (NumPy only, or PIL only), so a valid
+%     input failed deep inside one model. Each fix converts at the processor's entry.
+%   - Reviewer feedback shaped the PRs: tests removed in #69052/#69099 to match the
+%     convention of #68655.

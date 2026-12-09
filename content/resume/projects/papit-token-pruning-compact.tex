@@ -1,0 +1,12 @@
+% bank: papit-token-pruning
+% Compact variant (2026-11-24, no-summary GAIE): canonical minus Empirical Diagnostic, and
+% Accuracy & Latency cut to one line (TextVQA facet; latency clause dropped).
+% PAPIT -- the general GenAI pick: attention distillation, accuracy and scoring cost, and
+% the alignment diagnostic. Facts and constraints: content/bank/projects/papit-token-pruning.tex.
+% The title shows no "PAPIT:" prefix and the tech list says "LLaVA", both by request.
+  \resumeProjectEntry
+    {\textbf{\textcolor{RoyalBlue}{\href{https://github.com/yarikama/PAPIT}{Prompt-Aware Image Token Pruning for Multimodal Inference}}} $|$ \emph{PyTorch, LLaVA, CLIP ViT, Knowledge Distillation}}{Feb. 2026 -- May 2026}
+    \resumeItemListStart
+      \resumeItem{\textbf{Attention Distillation:} Taught a \textbf{1.3M-parameter} scorer to imitate where LLaVA-1.5-7B actually looks, dropping the patches it ignores before the projector: \textbf{10$\times$} less attention compute for the frozen LLM, and \textbf{150$\times$} cheaper than a CLIP-GradCAM pass}
+      \resumeItem{\textbf{TextVQA Accuracy:} At a quarter of the image tokens, nearly matched the full model on TextVQA, \textbf{12.3} points above random pruning}
+    \resumeItemListEnd%

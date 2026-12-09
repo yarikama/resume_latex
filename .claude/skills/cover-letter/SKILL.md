@@ -5,6 +5,8 @@ description: Write a tailored cover letter for a specific company or job ad, usi
 
 # Cover Letter
 
+> **Repo root:** `~/Desktop/Projects/resume_latex`. Every path and command below is relative to it, so `cd` there first. This skill is also loaded through a symlink in `~/.claude/skills/`, which means it can be invoked from another directory, such as career-ops.
+
 Writes one-page, company-specific cover letters into `applications/<company>/`,
 built on `cover_letters/cover_letter.tex`.
 
