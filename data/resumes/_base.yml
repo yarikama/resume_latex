@@ -1,0 +1,10 @@
+# Shared by every general resume. Not a resume itself: no `output`.
+education:
+- rice
+- nycu
+open_source:
+- vllm
+- llamaindex
+awards:
+- presidential-hackathon
+- golden-peak

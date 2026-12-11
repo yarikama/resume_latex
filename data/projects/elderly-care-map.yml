@@ -1,0 +1,229 @@
+id: elderly-care-map
+title: Elderly Care Map Website
+dates: May 2023 – Jun. 2023
+links:
+- url: https://github.com/yarikama/Elderly-Care-Map-Website
+  visibility: public
+team: >-
+  4-person NYCU database course project; Henry: MySQL schema, map search page (address and county/district
+  search, vacancy-coloured pins, distance, radius circle), member registration and login, save-from-map
+  favorites, part of the data load; web scraping for the data, jointly with teammates (attested)
+status: claimable
+tech: >-
+  PHP (mysqli), MySQL, phpMyAdmin, Google Maps JavaScript API (Geocoder, geometry library), JavaScript
+  (fetch), Bootstrap 5, jQuery, Python (Beautiful Soup, Selenium; attested)
+signals: >-
+  database design, relational schema, SQL, MySQL, foreign keys, joins, full-stack web, PHP, JavaScript,
+  maps, geocoding, geospatial, open data, healthcare
+summary: >-
+  A map search site for Taiwan's long-term care institutions, built on an 8-table MySQL schema loaded
+  with 1,072 institutions from government data: users search by address or by county and district,
+  institutions appear as pins coloured by vacant beds with their distance from the user, and members
+  save favorites.
+verified: >-
+  2026-10-09 against github.com/yarikama/Elderly-Care-Map-Website (main, a fork that carries the full
+  history)
+constraints:
+- >-
+  The site covers 1,072 institutions, the row count of the source CSV. Never round it up.
+- >-
+  The data was loaded once: the CSV imported by hand into a staging table through phpMyAdmin, then
+  a one-off INSERT ... SELECT script that is mostly a teammate's. Never describe the load as automated
+  or recurring.
+- >-
+  The radius buttons only draw a 0.5, 1 or 1.5 km circle; markers always come from the address's county
+  and district. Never claim results are limited by radius.
+- >-
+  Distance is straight-line, from the searched address or the browser's location, computed per search.
+  Never call it route distance or continuous tracking.
+- >-
+  The favorites list and delete pages, the institution and search-result pages and the admin back
+  office are teammates' work. Henry's favorites part is the save button on each map pin.
+- >-
+  The scraper (Python, Beautiful Soup, Selenium) was built jointly with teammates (Henry-attested;
+  not in the repo): word it as shared work ("co-built"), as data collection only, never with a count
+  or a schedule. Nothing configures a web server: never claim Apache.
+- Say "8 tables linked by 7 foreign keys"; never claim a formal normal form.
+framings:
+  scraping:
+    name: Elderly Care Map Website
+    url: https://github.com/yarikama/Elderly-Care-Map-Website
+    tech: Python, PHP, SQL, JavaScript, HTML, CSS
+  default:
+    name: Elderly Care Map Website
+    url: https://github.com/yarikama/Elderly-Care-Map-Website
+    tech: PHP, MySQL, Google Maps API, Bootstrap 5, JavaScript
+facets:
+  database-design:
+    label: Database Design
+    text: >-
+      Designed the 8-table **MySQL** schema for 1,072 long-term care institutions, with 1:1 tables
+      for addresses, contacts and bed capacity and junction tables for service types and members'
+      favorites
+    evidence: >-
+      database/Schema.sql:7-82 (institution; its 1:1 capacity, info and address tables; service-type
+      and favorites junction tables; member; service websites), :129-155 (7 foreign keys), :84-127
+      (district lookup, 2 staging tables); 55d6331 (Schema_v0), 0e533fa; function/search_addr.php:66-70
+      (4-table join)
+    note: 'labels used before: Database Design & ETL.'
+    angles:
+    - database design
+    - SQL
+    - MySQL
+    name: Database design
+  map-search:
+    label: Map Search
+    text: >-
+      Built the **Google Maps** search page: pins colored by vacant beds, straight-line distance from
+      the user, county and district menus, and a radius circle around the searched address
+    evidence: >-
+      assets/js/search.js:85-179 (geocode the typed address, read its county and district, fetch that
+      district's institutions), :181-265 (markers and info windows); assets/js/main.js:58-101 (the
+      same from the browser's location on load; 177a8ce, 1cbc49b); function/search_addr.php:65-80
+      (JSON endpoint, 4-table join, prepared statement); b81ab02, f3fba61, 5c00db9
+    note: 'labels used before: Full-Stack Development.'
+    angles:
+    - full-stack
+    - JavaScript
+    - geocoding
+    - maps
+    name: Map search
+  bed-vacancy-pins:
+    label: Vacancy Pins
+    name: Bed vacancy pins
+    text: >-
+      Coloured each institution's pin by vacant beds, total beds minus residents: green above 10,
+      yellow for 1–10 and red when full, so families can see at a glance where a bed is free
+    evidence: >-
+      assets/js/search.js:200-208 (vacant beds = total beds minus residents; green above 10, yellow
+      1-10, red none), :238-240 (totals in the info window); index.php:26-37 (legend); 177a8ce, f249c06,
+      f8102b6, 54455d0
+    angles:
+    - UX
+    - data visualization
+  distance-to-user:
+    label: Distance to User
+    name: Distance to user
+    text: >-
+      Showed each institution's straight-line distance in kilometres from the searched address or
+      the user's location, computed with the Maps geometry library
+    evidence: >-
+      assets/js/search.js:193-198 (computeDistanceBetween from the geometry library, in km to 2 decimals),
+      :228 (shown in the info window); assets/js/main.js:81, :91 (from the browser's location on load);
+      1cbc49b
+    angles:
+    - geospatial
+  county-and-district-search:
+    label: County and District Search
+    name: County and district search
+    text: >-
+      Added cascading county and district menus backed by a 371-row table of district centroids, recentring
+      the map on the chosen district and loading its institutions from a PHP JSON endpoint
+    evidence: >-
+      assets/js/search.js:12-78 (cascading menus; recentre on the district and load its institutions);
+      function/search_addr.php:26-63 (counties, districts and their institutions as JSON); the district-centroid
+      CSV in database/ (371 rows) loaded into Taiwan_city_dist (Schema.sql:84-92, Insertion.sql:114-121);
+      c32debe, b6e00d2
+    angles:
+    - full-stack
+    - SQL
+    - UX
+  radius-circle:
+    label: Radius Circle
+    name: Radius circle
+    text: >-
+      Drew a 0.5, 1 or 1.5 km circle around the searched address so users can see which institutions
+      lie within that range
+    evidence: >-
+      assets/js/search.js:117-129 (a circle of the chosen radius around the searched address); index.php:20-25
+      (buttons for none, 0.5, 1 and 1.5 km); f249c06
+    note: the circle is visual only; see CONSTRAINTS.
+    angles:
+    - UX
+    - maps
+  member-accounts:
+    label: Member Accounts
+    name: Member accounts
+    text: >-
+      Built registration with a duplicate e-mail check, session login that sends members to the map
+      and administrators to the back office, and profile editing in **PHP**, plus a save button on
+      each map pin that skips institutions already saved
+    evidence: >-
+      member_register.php and member_register_confirm.php:27-29 (duplicate e-mail check), member_verify.php:1-40
+      (session login; administrators to the back office, members to the map), member_login.php, member_info.php,
+      member_update.php, member_logout.php (d7a5cf7); save button assets/js/search.js:242-245 (f50c057,
+      fef2654) with a duplicate check in process.php:30-38 (02bc612)
+    angles:
+    - full-stack
+    - PHP
+    - auth
+  data-load:
+    label: Data Load
+    name: Data load
+    text: >-
+      Imported 1,072 institutions from a government CSV into a staging table and wrote the SQL that
+      fans each institution's up to four service types into the service junction table and loads the
+      district-centroid table
+    evidence: >-
+      database/Schema.sql:94-127 (staging tables), :157-158 (CSV imported through phpMyAdmin; ed1a85a);
+      database/Insertion.sql:90-112 (each institution's up to four service types into the junction
+      table; d2ca485), :114-121 (district centroids; c32debe); database/final.csv (1,072 rows)
+    note: >-
+      the institution, address, info and capacity inserts in Insertion.sql are a teammate's.
+    angles:
+    - SQL
+    - data integration
+  data-collection:
+    label: Data Collection
+    name: Data collection
+    text: >-
+      Co-built a Beautiful Soup and Selenium scraper for institution data with teammates, merging
+      its output with the government open-data CSV before loading it into MySQL
+    evidence: >-
+      Henry-attested 2026-10-10 (Henry and teammates scraped institution data with Beautiful Soup
+      and Selenium together; the scraper was never committed to the repo)
+    note: >-
+      the sentence used before: "Utilized Beautiful Soup and Selenium for data collection and web
+      scraping".
+    angles:
+    - web scraping
+    - data pipeline
+  item:
+    label: null
+    text: >-
+      Developed a website featuring a map for elderly care, displaying the locations and information
+      of institutes in Taiwan
+    evidence: >-
+      Page wording carried by a resume module; its facts are the facets and constraints of this file.
+  item-v2:
+    label: null
+    text: >-
+      Co-built a Beautiful Soup and Selenium scraper for institution data with teammates and merged
+      its output with the Government Open Data Platform's records to construct a database on MySQL
+    variant_of: item
+  item-v3:
+    label: null
+    text: >-
+      Used JavaScript, PHP, MySQL, and connected to the Google Maps API to enable users to obtain
+      facility usage information by clicking the icons indicating the level of bed occupancy on the
+      map
+    variant_of: item
+unverified:
+- >-
+  A link from an address to Google Maps navigation: the README's feature list (the proposal) names
+  it, but no code implements it.
+- 'An Apache server: no file or commit in the repo or its history configures one.'
+- >-
+  Data from more than one source: the README lists three government sources, but only one CSV is committed.
+  -------------------------------------------------------------------------------------
+interview_notes:
+- >-
+  Why 1:1 tables for one institution: contact details and bed counts change on their own schedules,
+  and the map query joins only what a pin needs.
+- >-
+  Why a district-centroid table: choosing a district from the menu recentres the map without a geocoding
+  call.
+- >-
+  Why a staging table: import the raw CSV once, then reshape it with INSERT ... SELECT, including
+  one row per service type.
+- 'Vacancy colours: total beds minus residents, with thresholds at 10 and 0.'

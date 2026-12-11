@@ -1,4 +1,6 @@
-driver: general_resume/INFRA/Henry_Hsu_INFRA_resume.tex
+extends: _base
+output: general_resume/INFRA/Henry_Hsu_INFRA_resume.tex
+summary: infra-oss
 experience:
 - job: google-intern
   title: Software Engineering Intern
@@ -29,3 +31,4 @@ projects:
   bullets:
   - storage-engine
   - query-processing
+skills: infra

@@ -42,17 +42,18 @@ come out generic. Also establish:
 
 ### 2. Read his material
 
-- `general_resume/SWE/Henry_Hsu_SWE_resume.tex` and
-  `general_resume/GAIE/Henry_Hsu_GAIE_resume.tex` (both — the framing differs and the
-  right one depends on the role)
-- `make bank`, then the bank files for any project worth featuring
-  (`content/bank/projects/<id>.tex`, plus the gitignored `content/bank/private/<id>.md`
-  when it exists). The bank is the complete, verified record of every project and the
-  source of truth for project facts:
-  - claim only from its facets, within the card's CONSTRAINTS;
-  - never from its UNVERIFIED or INTERVIEW NOTES blocks;
+- `data/resumes/SWE.yml` and `data/resumes/GAIE.yml`, the specs the general resumes are
+  generated from (both — the framing differs and the right one depends on the role),
+  and the application's own `resume.yml` when it has one
+- `make bank`, then the data files for any project worth featuring
+  (`data/projects/<id>.yml`, plus the gitignored `content/bank/private/<id>.md`
+  when it exists). The data files are the complete, verified record of every project
+  and job:
+  - claim only from a file's `facets`, within its `constraints`;
+  - never from its `unverified` or `interview_notes` blocks, nor a `record_only` facet;
   - never from a project whose `status` is not `claimable`.
-- `content/resume/` for every other entry, including ones no current resume uses
+- `data/experience/<job>.yml` and `data/sections.yml` for every other entry, including
+  facets no current resume uses
 - The `star_stories.md` memory file for detail already collected in past sessions.
   **Check it first** — do not re-ask questions he has already answered.
 
@@ -63,7 +64,7 @@ Produce, and show him:
 - **Must-have vs nice-to-have** requirements, separated.
 - **At least three qualifications** the employer is actually seeking.
 - **Three of his achievements** that map onto those, and which resume entry (or, for
-  a project, which bank facet) each comes from.
+  a project, which facet in its data file) each comes from.
 - **Gaps** — requirements he has no evidence for. Say so plainly. A letter that
   quietly skips a must-have is a weaker letter than one that reframes an adjacent
   strength.

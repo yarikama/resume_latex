@@ -3,6 +3,7 @@ company: MaiAgent Co., Ltd.
 url: https://docs.maiagent.ai/maiagent-user-guide/maiagent-user-guide-en/
 tagline: Award-Winning B2B Generative AI Startup
 dates: Dec. 2024 – Aug. 2025
+spans: Sep. 2024 – Aug. 2025
 location: Taipei, Taiwan
 titles:
 - Generative AI Team Lead
@@ -13,8 +14,8 @@ facets:
     label: Building AI Agents
     text: >-
       Built the async agent loop with tool APIs and an MCP client and designed a three-tier memory
-      that cut LLM token usage **67%+**; the platform helped grow partners **120%** (AWS, HPE, MSI,
-      CTBC Bank, iGroup) and users from **3K** to **20K**
+      that cut LLM token usage **67%+**; the platform helped grow partners **120%**, including AWS,
+      HPE, MSI, CTBC Bank and iGroup, and users from **3K** to **20K**
     evidence: cv.md Building AI Agents bullet, "Agent loop", "Memory, his design".
   llm-evaluation:
     label: LLM Evaluation

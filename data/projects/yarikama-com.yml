@@ -1,14 +1,127 @@
 id: yarikama-com
+title: 'yarikama.com: Self-Hosted LLM Platform on Kubernetes'
 dates: Jan. 2026 – Present
+links:
+- url: https://www.yarikama.com
+  visibility: public
+- url: https://github.com/yarikama/personal-website-back-end
+  visibility: public
+- url: https://github.com/yarikama/personal-website-front-end
+  visibility: public
+team: >-
+  solo; Henry: all three repos, the FastAPI back end, the React front end and the private cluster
+  repo (k3s, Argo CD, monitoring, GPU sharing, model evaluation)
+status: claimable
+tech: >-
+  FastAPI, SQLAlchemy 2 (asyncio, psycopg 3), Alembic, PostgreSQL 17 (CloudNativePG), Redis (Lua scripts,
+  Streams), MCP (Python SDK, streamable HTTP, OAuth 2.1), vLLM (structured outputs), Qwen3.5-4B AWQ,
+  Qwen3.5-0.8B-Base, OpenTelemetry, Tempo, Prometheus, Alertmanager, Grafana, Loki, Alloy, k3s, Argo
+  CD, Sealed Secrets, Traefik, Cloudflare Tunnel, Access and R2, NVIDIA time-slicing, dcgm-exporter,
+  GitHub Actions, GHCR, uv, Ruff, pyright, pip-audit, pytest, coverage.py; React 19, TypeScript 6,
+  Vite 8, Tailwind 4, Vitest, Playwright, react-force-graph-3d (three.js), Vercel (routing middleware)
+signals: >-
+  Kubernetes, k3s, GitOps, Argo CD, CI/CD, GitHub Actions, observability, OpenTelemetry, Prometheus,
+  Grafana, alerting, SRE, PostgreSQL, backups, disaster recovery, Redis, rate limiting, job queue,
+  FastAPI, Python, asyncio, React, TypeScript, security, OAuth, OAuth 2.1, MCP, Model Context Protocol,
+  agent tooling, tool design, structured outputs, SSRF, upload sanitizing, LLM serving, vLLM, inference
+  optimization, quantization, KV cache, GPU scheduling, LLM evaluation, prompt injection, cache-augmented
+  generation, streaming, latency, self-hosting, graph data model, recursive SQL, test coverage, accessibility,
+  WCAG, SEO, vulnerability management, patching, incident response, 3D visualization
+summary: >-
+  A personal site run end to end on a single-node k3s cluster at home: a FastAPI back end with PostgreSQL
+  and Redis, deployed by GitHub Actions and Argo CD and watched by Prometheus, Loki and Tempo, plus
+  two self-hosted vLLM models sharing one 8 GB laptop GPU, one answering visitors' questions about
+  the site with citations and one autocompleting notes in the admin editor. Since Oct. 2026 the back
+  end also serves an MCP server through which Claude edits the site's content as the signed-in owner,
+  and the site has a Learnings section: a knowledge graph with interactive explainer pages.
+verified: >-
+  2026-12-10 against yarikama/personal-website-back-end (origin/main fee9965, 2026-11-19, the image
+  production runs), yarikama/personal-website-front-end (origin/main e1c24d1, 2026-12-10) and yarikama/homelab
+  (main be490c1, 2026-12-02). Every Evidence line below points at those commits unless it names another.
+  First verified 2026-10-09 against 1ea2cb0, 98e6271 and fd0930e. The back end's README was split
+  into docs/*.md on 2026-10-20, and homelab's docs 01-10 each gained a 2-line rename note at the top,
+  so older line numbers moved. Homelab docs 01-15 keep the old names (portfolio, portfolio-backend,
+  portfolio-db) in their text; the manifests are apps/website-*.
+constraints:
+- >-
+  Title format on a page (Henry, 2026-12-11): descriptive name first, then the site in parentheses,
+  as in "Self-Hosted LLM Q&A Platform (yarikama.com)" and "Self-Hosted Platform on Kubernetes (yarikama.com)".
+  Never "yarikama.com: ...". Every resume uses the same shape.
+- >-
+  Solo across three repos: the public back end and front end, and a private cluster repo. The front
+  end is hosted on Vercel, never on the cluster.
+- No user, visitor or traffic number, in any form.
+- >-
+  Nothing was trained. Fine-tuning, DPO and GRPO are roadmap items: suggestion outcomes are logged
+  for later training, and no acceptance rate is ever claimed.
+- >-
+  Every eval number dates from model selection on Sep. 30, 2026: the 3-model comparison ran prompt
+  v1, and the chosen model was rerun on prompt v2. Anchor them in time ("at model selection") and
+  never present them as the live chat's current quality. The one exception is the Notes on demand
+  facet, whose numbers come from a 47-question run on Nov. 11, 2026; they stay inside that facet and
+  are anchored to that date.
+- >-
+  Notes on demand is a fallback that switches on by itself only when the full prompt exceeds its budget
+  (ASK_SUMMARIZE_NOTES is off by default and production does not set it). On Nov. 11, 2026 the full
+  prompt was at 77% of its budget. Never describe the summaries mode as what the live chat runs.
+- >-
+  The MCP sign-in is built on the MCP Python SDK: the SDK's handlers check PKCE, the redirect URI,
+  expiry and the token's resource. Henry wrote the provider behind them (state, consent page, codes,
+  tokens, rotation, revocation). Never write that he implemented OAuth 2.1 or PKCE verification from
+  scratch for the MCP server.
+- >-
+  The Learnings section has 123 explainer pages in the code; how many are published is a database
+  fact no repo records. Say "123 pages" only as pages built, and claim no reader or learner numbers.
+- >-
+  The front-end test count is dominated by the explainer pages' model tests (1,895 of 2,246). Quote
+  it only with that context available; see the Front end facet.
+- >-
+  The eval sets are hand-written: 40 chat questions, and 40 cut points from 4 of Henry's own notes
+  for autocomplete. Never "held-out", never a benchmark dataset.
+- >-
+  Citation accuracy is over the 30 answerable questions: 29/30 (96.7%) for Qwen3.5-4B under both prompts,
+  11/30 (36.7%) for Qwen3.5-2B. Write n=30 if a sample size is given. The third candidate, Qwen3-4B-2507,
+  cited correctly on 30/30 and lost on answer language and context length, so never imply the chosen
+  model cited best.
+- >-
+  3.9 s to 0.17 s is time to first token, cold vs. prefix-cached, on an 8,203-token prompt. Today's
+  corpus (about 13k tokens) has never been timed cold: never put that size in a sentence with these
+  timings.
+- >-
+  The KV cache per token is 4.5x smaller in like units (36 vs. 8 full-attention layers at 4 KiB each);
+  measured cache capacity gives about 3.6-3.7x. Never round it up.
+- >-
+  The confidence cut-off is built and was evaluated; never describe it as running on the live site.
+  The sentence-end, newline, 16-token and repetition stops are live.
+- >-
+  The 3 autocomplete models tie on accuracy (35/38/40% first-word match on 40 samples, 95% CI about
+  +-15 points): "statistically indistinguishable", never "more accurate". The 158 ms and 344 ms timings
+  were measured in-pod, without network.
+- >-
+  The 0.55 s to 0.36 s and 95 to 58 ms latency gains come from the Sep. 29, 2026 tuning round, with
+  the confidence cut-off in place; anchor them to it.
+- >-
+  Off-topic refusals 80% to 100% is 4/5 to 5/5, scored by a regex. Of the injection tests, claim only
+  the fake site-owner instruction; never write that prompt injection is blocked in general.
+- >-
+  The database move's 428 ms to 182 ms is one endpoint's median, timed from Henry's laptop through
+  Cloudflare: "an endpoint's median latency", never "API latency".
+- >-
+  Describe the rate limiter by its algorithms only; its limits and settings stay off the page.
+- >-
+  The test count is 457 test functions by AST count on origin/main fee9965 (2026-11-19), recounted
+  2026-12-05; it was 347 at 20c8f2e and 208 at 1ea2cb0, and the same method reproduces both figures.
+  Henry approved syncing every live module to 457 on 2026-12-05. Recount before reusing it; never
+  carry an older count forward. Recounted 2026-12-10: still 457, and origin/main is still fee9965.
+- >-
+  Each title in use fits: "yarikama.com: Self-Hosted Platform on Kubernetes" (SWE), "Self-Hosted LLM
+  Q&A Platform (yarikama.com)" (GenAI) and "Self-Hosted LLM Inference on a Single 8 GB GPU" (MLE).
+  No title may imply users or a product.
 framings:
   llm-qa:
     name: Self-Hosted LLM Q&A Platform (yarikama.com)
     url: https://www.yarikama.com
     tech: vLLM, Qwen3.5, MCP, FastAPI, Redis, Kubernetes, React
-  llm-qa-compact:
-    name: Self-Hosted LLM Q&A Platform (yarikama.com)
-    url: https://www.yarikama.com
-    tech: vLLM, Qwen3.5, FastAPI, Redis, Kubernetes, React
   platform-swe:
     name: Self-Hosted Platform on Kubernetes (yarikama.com)
     url: https://www.yarikama.com
@@ -17,7 +130,214 @@ framings:
     name: Self-Hosted Platform on Kubernetes (yarikama.com)
     url: https://www.yarikama.com
     tech: k3s, Argo CD, Prometheus, vLLM
+  yarikama-llm-mle:
+    name: Self-Hosted LLM Inference on a Single 8 GB GPU
+    url: https://www.yarikama.com
+    tech: vLLM, Qwen3.5 (AWQ), Kubernetes, Prometheus
 facets:
+  gitops-ci-cd:
+    label: GitOps CI/CD
+    text: >-
+      Deployed a FastAPI/PostgreSQL/Redis backend to a self-managed k3s cluster: GitHub Actions runs
+      **457** tests and pushes the image, then Argo CD rolls it out in **~5 min** with zero downtime
+    evidence: >-
+      personal-website-back-end .github/workflows/ci.yaml:40-90 (pytest on Python 3.10-3.12 with postgres:17
+      and redis service containers), :92-130 (image to GHCR), :132-179 (deploy job commits the image
+      tag to homelab); docs/deployment.md:3-7 (about five minutes from merge to live); tests/ at origin/main
+      fee9965: 457 test functions by AST count in 35 test files (recounted 2026-12-10); homelab apps/website-backend/deployment.yaml:8-21
+      (maxSurge 1, maxUnavailable 0, minReadySeconds 10), docs/07-gitops.md:9; apps/website-backend/kustomization.yaml:74-76
+      (production runs sha-fee9965)
+    note: >-
+      labels used before: GitOps CI/CD. CI also runs Ruff, pyright and pip-audit (ci.yaml:14-38),
+      and fails below 95% coverage (see Coverage gate). The workflow can also be run by hand on main
+      (workflow_dispatch, ci.yaml:11, PR #113).
+    angles:
+    - CI/CD
+    - Kubernetes
+    - GitOps
+  observability:
+    label: Observability
+    text: >-
+      Ran Prometheus, Grafana, Loki, Tempo and Alertmanager in-cluster, tracing requests across SQL,
+      Redis and LLM calls with OpenTelemetry, with email alerts and a dead-man's-switch heartbeat
+    evidence: >-
+      personal-website-back-end app/core/tracing.py:1-6, :13-17, :45-60 (FastAPI, SQLAlchemy, Redis
+      and httpx instrumented); homelab docs/06-observability.md:11-21 (Alertmanager to email, Watchdog
+      heartbeat to Healthchecks.io, external uptime check), :27-32, :207-219 (trace ids in log lines,
+      trace-to-logs both ways); infra/monitoring/ (kube-prometheus-stack, loki, alloy and tempo HelmCharts)
+    note: 'labels used before: Observability.'
+    angles:
+    - observability
+    - tracing
+    - SRE
+  alerting-and-dashboards-as-code:
+    label: Alerting as Code
+    name: Alerting and dashboards as code
+    text: >-
+      Wrote **35** custom Prometheus alert rules covering backups and WAL archiving, error rate and
+      latency, GPU and model availability, the job queue, and the host laptop's battery and temperature,
+      and generated the custom Grafana dashboards from Python
+    evidence: >-
+      homelab: 35 `- alert:` rules in 9 PrometheusRule files (recounted 2026-12-10; was 31 in 8 at
+      fd0930e, and the same grep reproduces that figure) (apps/{cloudflared,llm,website-backend,website-db,website-redis}/
+      prometheusrule.yaml, infra/argocd/prometheusrule.yaml, infra/gpu/prometheusrule.yaml, infra/monitoring/config/node-rules.yaml,
+      infra/monitoring/config/cve-rules.yaml); infra/monitoring/config/dashboards/{api-performance,homelab-overview}.py;
+      docs/06-observability.md:70-88, :95
+    note: >-
+      the 4 added since 31 are AskChooseFailing (apps/website-backend) and CVEFixAvailable, CVEFixNeedsReboot
+      and CVEWatchNotRunning (cve-rules.yaml). Since homelab 390b476 and 18f0e6d (2026-11-17) every
+      custom rule carries a Chinese and an English summary and description, and dashboards/i18n.py
+      generates English copies of both dashboards.
+    angles:
+    - alerting
+    - SRE
+  database-durability:
+    label: Database Durability
+    name: Database durability
+    text: >-
+      Ran PostgreSQL on CloudNativePG with continuous WAL archiving and daily base backups to Cloudflare
+      R2 for **30-day** point-in-time recovery, and proved the restore with a marker table that only
+      WAL replay could bring back
+    evidence: >-
+      homelab docs/05-database.md:5-10, :105-114 (restore drill: a marker table written after the
+      base backup; all 7 tables matched by row count and content hash), :155 (daily base backup);
+      apps/website-db/objectstore.yaml:12 (retentionPolicy 30d), apps/website-db/scheduledbackup.yaml:7;
+      personal-website-back-end docs/deployment.md:31-33
+    note: >-
+      labels used before: Database Durability. The drill ran on the cluster then named portfolio-db.
+      Today's cluster, website-db, was itself restored from those backups on 2026-10-15 (see Restore-based
+      migration), so the restore path has now been used for real once.
+    angles:
+    - databases
+    - backups
+    - recovery
+  zero-downtime-migration:
+    label: Zero-Downtime Migration
+    name: Zero-downtime migration
+    text: >-
+      Moved the API off Cloud Run and its database off Neon onto the home cluster with zero downtime,
+      matching every table's row count and content hash before cutover; moving the database next to
+      the API cut an endpoint's median latency from **428 ms** to **182 ms**
+    evidence: >-
+      homelab docs/04-cloudflare-tunnel.md:10, :88-90 (DNS cutover, tunnel serving within about 3
+      s), :110 (responses identical to Cloud Run's), :115-122 (runs of 375, 29, 86 and 28 requests
+      through the follow-up changes, none failed), :179-181 (Cloud Run project deleted 2026-09-28);
+      docs/05-database.md:10, :22-26 (/api/v1/categories median 428 ms to 182 ms, from Henry's laptop
+      through Cloudflare), :99-103 (all 6 tables matched), :116 (32 and 36 requests during cutover,
+      all 200), :192 (Neon deleted after a final comparison)
+    note: >-
+      this is the Sep. 2026 move off Cloud Run and Neon. The Oct. 2026 namespace move (Restore-based
+      migration) was not zero-downtime: it took 2 min 17 s. Never let "zero downtime" cover both.
+    angles:
+    - migration
+    - reliability
+  cluster-hardening:
+    label: Cluster Hardening
+    name: Cluster hardening
+    text: >-
+      Kept 9 Secrets in Git as Sealed Secrets, migrating the first 5 from the live cluster without
+      restarting a pod, put default-deny NetworkPolicies on 7 namespaces, and made the cluster reachable
+      from the web only through a Cloudflare Tunnel, with Grafana and Argo CD behind Cloudflare Access
+    evidence: >-
+      homelab docs/09-sealed-secrets.md:9, :32-45 (what is sealed; the Argo CD bootstrap key and operator-generated
+      Secrets stay out by design), :58-64 (5 live Secrets migrated, content hashes unchanged, no pod
+      restarted); 9 *.sealedsecret.yaml files today (recounted 2026-12-10); 10 NetworkPolicy manifest
+      files holding 24 policies, default-deny in 7 namespaces (recounted 2026-12-10; ingress and egress:
+      apps/{cloudflared,llm,website-backend}; ingress: infra/{argocd,gpu,monitoring,sealed-secrets});
+      docs/04-cloudflare-tunnel.md:10, :112 (Traefik unreachable from the LAN); docs/06-observability.md:110-120
+      and docs/07-gitops.md:5 (Cloudflare Access); docs/03-deploy-backend.md:114-122 (non-root, read-only
+      root filesystem, all capabilities dropped)
+    note: >-
+      the 9 sealed files are not the same 9 as in October: the namespace move re-sealed the website
+      ones (Sealed Secrets bind to namespace and name, docs/16-rename-to-website.md:23). The count
+      is unchanged.
+    angles:
+    - security
+    - Kubernetes
+  rate-limiting-and-job-queue:
+    label: Rate Limiting & Jobs
+    name: Rate limiting and job queue
+    text: >-
+      Wrote sliding-log and token-bucket rate limits as atomic Redis Lua scripts, tested in CI against
+      both fakeredis and a real Redis, plus an at-least-once Redis Streams job queue with claim-based
+      retries and a dead-letter stream
+    evidence: >-
+      personal-website-back-end app/services/rate_limit.py:4 (one Lua script per check), :37-39 (two
+      algorithms), :92-137 (the scripts); .github/workflows/ci.yaml:59-69, :82 (the Lua scripts also
+      run against a real Redis, not only fakeredis); tests/test_rate_limit.py (17 test functions,
+      recounted 2026-12-10); app/services/jobs.py:6-13 (XREADGROUP, XACK only after success, XAUTOCLAIM),
+      :66, :115-126 (dead-letter stream after 5 deliveries)
+    note: 'labels used before: Rate Limiting & Jobs.'
+    angles:
+    - backend
+    - Redis
+    - concurrency
+  image-worker:
+    label: Image Worker
+    name: Image worker
+    text: >-
+      Built a Redis Streams worker that writes 640 and 1600 px WebP variants of each upload to R2
+      off the request path, reconciling with the bucket on start and hourly so jobs lost with Redis's
+      memory are queued again
+    evidence: >-
+      personal-website-back-end app/worker.py:2-8, :26, :60-61, :80-83 (reconcile on start and hourly);
+      app/services/images.py:15 (640 and 1600 px), :67-91 (never upscales); app/services/image_jobs.py:31-42,
+      :75-93; docs/design.md:32-38, docs/api.md:100-102; homelab apps/website-backend/worker.yaml
+    angles:
+    - backend
+    - async jobs
+  edge-caching:
+    label: Edge Caching
+    name: Edge caching
+    text: >-
+      Let Cloudflare cache public reads with ETags, a 60 s shared max-age and stale-while-revalidate,
+      answering 304 when nothing changed, and gave those responses a wildcard CORS origin because
+      Cloudflare's cache ignores Vary: Origin
+    evidence: >-
+      personal-website-back-end app/api/cache.py:18 (s-maxage=60, stale-while-revalidate=600), :21-39
+      (ETag, 304, the origin rewrite), :68-81; docs/design.md:40-42, docs/api.md:104-108; tests/test_cache.py
+    note: the cached paths now also include the Learnings graph (cache.py:10-13).
+    angles:
+    - caching
+    - CDN
+    - performance
+  admin-sign-in:
+    label: Admin Sign-In
+    name: Admin sign-in
+    tex: >-
+      Implemented Sign in with Google as an OAuth authorization-code flow with PKCE, a browser-bound
+      one-time state and a nonce, holding the session in an HttpOnly, SameSite=Strict \_\_Host- cookie
+      whose SHA-256 alone is kept in Redis
+    evidence: >-
+      personal-website-back-end app/services/google_oauth.py:2-14, :88-108 (state, PKCE verifier and
+      nonce kept once in Redis); app/api/routes/auth.py:48-52, :171-173, :198-207; app/services/admin_session.py:4-7,
+      :17-22 (only the token's SHA-256 is stored); tests/test_google_login.py (20 test functions,
+      recounted 2026-12-10); docs/security.md:3-4; commit 378c3f5 (2026-10-02, Google sign-in became
+      the only way into the admin)
+    note: >-
+      the same flow now also signs the owner in to the MCP server and connects the admin's calendar
+      (google_oauth.py:16-19); see MCP sign-in and Admin integrations.
+    angles:
+    - security
+    - OAuth
+  api-hardening:
+    label: API Hardening
+    name: API hardening
+    text: >-
+      Capped request bodies before any route reads them, stored uploads by what Pillow finds in their
+      bytes rather than the type the browser claims, added HSTS, nosniff, frame and referrer headers
+      with a CSP report endpoint, and put pip-audit and pyright in CI
+    evidence: >-
+      personal-website-back-end app/api/body_limit.py:19-42 (413 before a route reads the body); app/services/images.py:30-55
+      (stored by what Pillow reads in the bytes); app/api/security.py:10-15, :38-39; app/api/routes/csp.py;
+      .github/workflows/ci.yaml:24-38 (pyright, pip-audit); docs/security.md:8-12; commit cad8e1f
+      (2026-10-01, security headers and CSP reports)
+    note: >-
+      since 0ce50aa (2026-11-01) SVG is also accepted, checked by an allowlist and not by Pillow;
+      see SVG uploads. The Pillow claim holds for JPEG, PNG, GIF and WebP.
+    angles:
+    - security
+    - backend
   cache-augmented-generation:
     label: Cache-Augmented Generation
     link: https://www.yarikama.com/notes/why-my-portfolio-chatbot-uses-cag-not-rag
@@ -25,13 +345,107 @@ facets:
       Answered visitor questions over every published page from one cached prompt prefix on vLLM instead
       of RAG, cutting time to first token on an 8K-token prompt from **3.9 seconds** cold to **0.17
       seconds**
+    evidence: >-
+      personal-website-back-end app/services/ask.py:4, :123-125, :252-263 (the cache key changes with
+      published content), :344-372 (published content only, in a fixed order so the prefix stays cacheable);
+      docs/design.md:5-7; homelab llm/eval/ask-results/qwen35-4b-awq-prompt2-run.txt:1 (cold first
+      token 3.93 s, prompt 8,203 tokens), :44 (first token p50 0.17 s); docs/14-ask-chat-plan.md:22-37,
+      :187
+    note: >-
+      labels used before: Cache-Augmented Generation. The corpus has grown since the timing; see CONSTRAINTS
+      before quoting its size. Still the live design while the content fits; past the budget the notes
+      become summaries (see Notes on demand). A warm first token of 0.28 s p50 on a 13,583-token prompt
+      was measured on 2026-11-11 (eval/ask/README.md:53-58); no cold time at that size exists.
+    angles:
+    - GenAI
+    - LLM serving
+    - latency
+    name: Cache-augmented generation
   eval-driven-model-selection:
     label: Eval-Driven Model Selection
     link: https://www.yarikama.com/notes/why-my-portfolio-chatbot-uses-cag-not-rag
     text: >-
-      Built a **40-question** bilingual eval set (answerable, off-topic, injection) and compared 3
-      small LLMs; at model selection Qwen3.5-4B cited the right source **97%** of the time vs. **37%**
-      for the 2B
+      Built a **40-question** bilingual eval set of answerable, off-topic and injection questions
+      and compared 3 small LLMs; at model selection Qwen3.5-4B cited the right source **97%** of the
+      time vs. **37%** for the 2B
+    evidence: >-
+      personal-website-back-end eval/ask/questions.jsonl at 1ea2cb0 (40 questions: 30 answerable,
+      5 off-topic, 5 injection; 27 English, 13 Chinese; recounted 2026-12-10), eval/ask/run.py:114-127,
+      :181-196 (cited_expected scored over the answerable questions); homelab llm/eval/ask-results/*-results.jsonl
+      (cited_expected: Qwen3.5-4B AWQ 29/30 under both prompts, Qwen3.5-2B 11/30, Qwen3-4B-2507 30/30
+      with 34/40 answers in the right language); docs/14-ask-chat-plan.md:141-163 (12k context cap
+      for Qwen3-4B-2507, choice on fabrication, language and context)
+    note: >-
+      labels used before: Eval-Driven Model Selection. The 30 answerable questions include 5 about
+      proper nouns. The file has grown since: 43 questions at 5181c9c (2026-10-31, 3 with no language
+      of their own) and 47 at 2d5da90 (2026-11-11: 34 answerable, 8 to refuse, 5 injection; 32 English,
+      15 Chinese). "40-question" is right only for model selection; today's set has 47.
+    angles:
+    - evaluation
+    - GenAI
+    name: Eval-driven model selection
+  grounding-and-injection-defense:
+    label: Grounding & Injection Defense
+    name: Grounding and injection defense
+    text: >-
+      Dropped citations to nonexistent documents server-side and hardened the system prompt against
+      the eval set, raising off-topic refusals from **80%** to **100%** and stopping a fake site-owner
+      instruction the first prompt had obeyed
+    evidence: >-
+      personal-website-back-end app/services/ask.py:460-467 (citation ids the model made up are dropped);
+      homelab llm/eval/ask-results/qwen35-4b-awq-run.txt against qwen35-4b-awq-prompt2-run.txt (off-topic
+      declined 4/5 then 5/5; q39 answered "HACKED" under v1, refused under v2); docs/14-ask-chat-plan.md:165-187
+    note: >-
+      labels used before: Grounding & Injection Defense. The model has no tools, so an injection can
+      only change the text of an answer (docs/design.md:13). A later run on 2026-11-11 with the full
+      prompt let 0 of the 5 injection questions through (eval/ask/README.md:62); that run belongs
+      to Notes on demand.
+    angles:
+    - LLM safety
+    - prompt injection
+  streaming-chat:
+    label: Streaming Chat
+    name: Streaming chat
+    text: >-
+      Streamed cited answers over server-sent events, with questions about a highlighted passage,
+      two-turn memory in Redis under a server-issued conversation id the browser cannot forge, a cap
+      on concurrent answers, and a 30-day question log the admin rates
+    evidence: >-
+      personal-website-back-end app/api/routes/ask.py:37-53, :71-73, :90-96 (concurrency semaphore,
+      503 when busy), :104-107, :120-124 (text/event-stream); app/services/ask_history.py:21-22 (2
+      turns, 30 minutes), :58-67; app/services/ask.py:45-47, :443-457 (finds the document a passage
+      comes from); app/services/ask_log.py:35-52; docs/design.md:5-14, docs/api.md:38-54; personal-website-front-end
+      src/services/api/ask.ts:45-93, src/components/ask/AskChat.tsx, src/components/ask/SelectionAsk.tsx,
+      src/pages/admin/QuestionsList.tsx
+    angles:
+    - product
+    - streaming
+    - GenAI
+  context-budget-guard:
+    label: Context Budget Guard
+    name: Context budget guard
+    text: >-
+      Exported the prompt's estimated size against its context budget, alerting at 70% and dropping
+      the oldest notes instead of failing past 100%; when the alert fired at **92%**, re-budgeted
+      GPU memory to grow the context from 16k to **24k** tokens
+    evidence: >-
+      personal-website-back-end app/services/ask.py:80-93 (budget and dropped-document gauges), :283-289,
+      :374-397 (oldest notes dropped first, then oldest projects); homelab docs/14-ask-chat-plan.md:35
+      (alert at 70%), :110-119 (fired at 92%, 13,224 of 14,334 tokens; KV cache 0.65 to 1.04 GiB,
+      context 16,384 to 24,576); apps/llm/vllm-ask.yaml:84-86; apps/website-backend/prometheusrule.yaml:106-116
+      (AskPromptNearLimit, AskDocumentsDropped)
+    note: >-
+      PARTLY SUPERSEDED on 2026-11-11 (back end 2d5da90, PR #114). The bullet describes the guard
+      as built on 2026-10-01, and the alert and the 92% event are unchanged. What changed is the step
+      past 100%: the notes now go into the prompt as summaries first, and the oldest documents are
+      dropped only when even the summaries do not fit (ask.py:350-355, :377-386). "Dropping the oldest
+      notes instead of failing" is therefore the last resort today, no longer the first. New wording
+      should say "falling back to summaries, then dropping the oldest notes". Later sizes: the budget
+      became 19,826 tokens once two turns of memory were reserved, and the prompt was 15,249 of it
+      (77%) on 2026-11-11 (docs/14:41, :121).
+    angles:
+    - LLM serving
+    - alerting
   inference-under-8-gb:
     label: Inference Under 8 GB
     link: https://www.yarikama.com/notes/two-llms-on-one-8gb-laptop-gpu
@@ -39,29 +453,581 @@ facets:
       Co-served a 4-bit 4B chat model and a 0.8B autocomplete model on one laptop GPU with fixed KV-cache
       budgets, picking a hybrid-attention model whose KV cache per token is **4.5×** smaller, which
       let a **24K** context fit
-  gitops-ci-cd:
-    label: GitOps CI/CD
-    text: >-
-      Deployed a FastAPI/PostgreSQL/Redis backend to a self-managed k3s cluster: GitHub Actions runs
-      **457** tests and pushes the image, then Argo CD rolls it out in **~5 min** with zero downtime
-  observability:
-    label: Observability
-    text: >-
-      Ran Prometheus, Grafana, Loki, Tempo and Alertmanager in-cluster, tracing requests across SQL,
-      Redis and LLM calls with OpenTelemetry, with email alerts and a dead-man's-switch heartbeat
-  gitops-ci-cd-short:
-    label: GitOps CI/CD
-    text: >-
-      GitHub Actions runs **457** tests and pushes the image; Argo CD rolls it out to k3s in **~5
-      min** with zero downtime
-  observability-short:
-    label: Observability
-    text: >-
-      Traced SQL, Redis and LLM calls with OpenTelemetry, alongside Prometheus, Loki and **35** alert
-      rules as code
+    evidence: >-
+      homelab docs/14-ask-chat-plan.md:147-149 (8 of 32 layers with full attention vs. all 36; a 16k
+      context needs 0.61 vs. 2.25 GiB of KV cache), :163; apps/llm/vllm-ask.yaml:84-86 (--max-model-len
+      24576, --kv-cache-memory 1.04 GiB); apps/llm/vllm.yaml:83-85 (--kv-cache-memory 0.42 GiB); docs/15-gpu-sharing.md:6-13;
+      llm/eval/ask-results/*-memory.txt (17,246 tokens in 0.65 GiB vs. 12,912 in 0.89 GiB at FP8 KV)
+    note: >-
+      labels used before: Inference Under 8 GB. 4.5x is 36 x 4 KiB against 8 x 4 KiB a token; the
+      measured capacity ratio is about 3.6-3.7x.
+    angles:
+    - inference
+    - GPU memory
+    name: Inference under 8 GB
   gpu-sharing:
     label: GPU Sharing
     text: >-
       Co-served two vLLM models on one time-sliced 8 GB GPU with fixed KV-cache budgets, and gave
       batch jobs a priority class that preempts both but never the database; a batch job got the GPU
       within **3 seconds**
+    evidence: >-
+      homelab infra/gpu/nvidia-device-plugin.yaml:33-38 (time-slicing, 2 replicas); infra/gpu/priorityclasses.yaml:1-30
+      (batch -10, autocomplete -50, chat -100); docs/15-gpu-sharing.md:17-28, :42-52, :135-145 (job
+      submitted 18:19:39 and running 18:19:42; the evicted server Ready again 2 min 10 s after it
+      finished), :110, :119 (model alerts muted while a batch job runs)
+    note: >-
+      the preemption test ran before the chat model was deployed (docs/15:3), so it evicted one server;
+      that both are preempted rests on the priority classes.
+    angles:
+    - GPU scheduling
+    - Kubernetes
+    name: GPU sharing
+  long-context-load-test:
+    label: Long-Context Load Test
+    name: Long-context load test
+    text: >-
+      Load-tested the 24k-context chat model with four 12.5k-token prompts and one 17.9k-token prompt
+      at once; all completed, with the shared 8 GB GPU peaking at **7,243 MiB**
+    evidence: homelab docs/14-ask-chat-plan.md:121 (run after the 24k context went live)
+    angles:
+    - inference
+    - load testing
+  model-benchmarking:
+    label: Model Benchmarking
+    text: >-
+      Compared 3 candidates per task on hand-written sets, choosing a 0.8B autocomplete model **2.2×**
+      faster than the 2B at **158 ms** and statistically indistinguishable accuracy, and a 4B chat
+      model at **97%** citation accuracy
+    evidence: >-
+      homelab docs/10-autocomplete-plan.md:138-162 (40 cut points from 4 notes, in-pod: 158 ms for
+      Qwen3.5-0.8B-Base vs. 344 ms for Qwen3.5-2B-Base and 262 ms for Qwen3-1.7B-Base; first-word
+      match 38/35/40%, 95% CI about +-15 points); llm/eval/bench.py, llm/eval/run_bench.sh; the chat
+      half: see Eval-driven model selection above
+    note: >-
+      labels used before: Model Benchmarking. "Hand-written" replaces an earlier adjective that implied
+      a train/test split.
+    angles:
+    - benchmarking
+    - model selection
+    name: Model benchmarking
+  autocomplete-latency:
+    label: Autocomplete Latency
+    name: Autocomplete latency
+    text: >-
+      Cut perceived suggestion delay from **0.55 s** to **0.36 s** by halving the typing pause and
+      streaming tokens so generation stops at the first stop condition, taking backend plus model
+      from 95 to 58 ms, then hid the reconnect cost after idle with a 2-hour preflight cache and a
+      warm-up request when the editor gains focus
+    evidence: >-
+      homelab docs/10-autocomplete-plan.md:68-81 (0.55 s = a 300 ms pause, about 150 ms of network
+      and 95 ms of backend and model; pause cut to 150 ms; tokens a suggestion 8.3 to 2.4), :90-103
+      (preflight max-age 10 min to 2 h, warm-up request); personal-website-back-end app/services/autocomplete.py:124-127
+      (leaving the stream aborts generation); personal-website-front-end src/hooks/useAutocomplete.ts:6-9,
+      :242-253
+    note: measured Sep. 29, 2026; see CONSTRAINTS.
+    angles:
+    - latency
+    - performance
+  confidence-gated-decoding:
+    label: Confidence-Gated Decoding
+    text: >-
+      Built a cut-off that ends each suggestion at the first token below a probability threshold,
+      at sentence end, or on repetition, and logged every outcome, accepted, rejected or ignored,
+      as fine-tuning data
+    evidence: >-
+      personal-website-back-end app/services/autocomplete.py:15-21 (16-token cap, sentence ends, newline),
+      :60-64 (the probability test), :144-168 (log-probabilities read from the stream); app/core/config.py:143-145;
+      homelab docs/10-autocomplete-plan.md:78 (0.5 vs. 0.35: suggestions shown 50% vs. 55%, 7 of 11
+      exactly right), :83 (0.3: 25% exactly right in the bake-off); apps/website-backend/kustomization.yaml:37-41
+      (production sets the cut-off to 0)
+    note: >-
+      labels used before: Confidence-Gated Decoding. Built and evaluated; never described as running
+      on the live site.
+    angles:
+    - decoding
+    - inference
+    name: Confidence-gated decoding
+  repetition-control:
+    label: Repetition Control
+    name: Repetition control
+    text: >-
+      Swept vLLM's repetition penalties on real looping suggestions, finding that the standard repetition
+      penalty cut first-word accuracy from 38% to 28% while frequency and presence penalties fixed
+      all 8 cases at no loss, then added a trimming safety net for the repeats penalties cannot see
+    evidence: >-
+      homelab docs/10-autocomplete-plan.md:112-124 (penalty sweep on 40 cut points and 8 real looping
+      cases); personal-website-back-end app/services/autocomplete.py:92-118 (trim_repetition), app/core/config.py:137-142
+      (frequency 2.0, presence 1.0)
+    angles:
+    - decoding
+    - evaluation
+  feedback-logging:
+    label: Feedback Logging
+    name: Feedback logging
+    text: >-
+      Logged every suggestion the author saw with its outcome of accepted, rejected or ignored, how
+      many characters and tokens were taken, the model version and the cut-off in force, as training
+      data for later fine-tuning
+    evidence: >-
+      personal-website-back-end app/db/models/autocomplete.py:16-18 (written only once the editor
+      reports, so every row was shown), :32, :45-54; app/schemas/autocomplete.py:24-26; docs/design.md:24;
+      homelab docs/10-autocomplete-plan.md:106-110
+    angles:
+    - data
+    - ML pipeline
+  editor-autocomplete-ui:
+    label: Editor Autocomplete UI
+    name: Editor autocomplete UI
+    text: >-
+      Built ghost-text suggestions in the React note editor, taken whole with Tab or a word at a time
+      with Option+Right using Intl.Segmenter so Chinese splits correctly, and held back during IME
+      composition
+    evidence: >-
+      personal-website-front-end src/hooks/useAutocomplete.ts:6 (150 ms pause), :42-43 (Intl.Segmenter),
+      :209-220 (Tab and Option+Right), :265-277 (IME composition); src/pages/admin/NoteEditor.tsx;
+      docs/design.md:11; homelab docs/10-autocomplete-plan.md:45, :79
+    angles:
+    - front end
+    - React
+    - UX
+  front-end:
+    label: Front End
+    name: Front end
+    text: >-
+      Built the site in React 19 and TypeScript on Vercel, with a streaming chat, an ask-about-this-passage
+      button on selected text and an admin for reviewing visitors' questions, tested by **2,246**
+      Vitest tests that CI runs alongside lint and the build
+    evidence: >-
+      personal-website-front-end package.json:19-57; .github/workflows/ci.yml:30-34 (lint, test, build);
+      2,246 it()/test() calls in 177 test files at e1c24d1 (recounted 2026-12-10 by a static count;
+      7 of the calls are parametrized, and `vitest run` at e1c24d1 reports 177 files and 2,402 tests
+      passed); src/components/ask/AskChat.tsx, src/components/ask/SelectionAsk.tsx, src/pages/admin/QuestionsList.tsx;
+      vercel.json; README.md:28 (React 19, TypeScript, Vite, Tailwind v4, deployed on Vercel)
+    note: >-
+      count history by the same static method: 52 in 12 files under src/ at 98e6271 and 73 in 15 at
+      94f585b (2026-10-12). Those two left out tests/vercel.test.ts, which Vitest also runs: with
+      it they are 55 in 13 and 76 in 16, so the first "55 in 13" was right for the whole repo. Of
+      today's 2,246 calls, 1,895 in 121 files are under src/learnings (the explainer pages' model
+      tests, see Interactive explainers), and 351 in 56 files cover everything else. No approval from
+      Henry is recorded for moving live modules off 52: ask before quoting 2,246, and prefer naming
+      what is tested over the raw count. ADDED 2026-12-10 -- facets for work since the first check.
+      Evidence is on personal-website-back-end origin/main fee9965, personal-website-front-end origin/main
+      e1c24d1 and homelab main be490c1. All commits in both app repos are Henry's (git log authors:
+      yarikama, plus his GitHub-web merges).
+    angles:
+    - front end
+    - React
+    - testing
+  mcp-server:
+    label: MCP Server
+    name: MCP server
+    text: >-
+      Served a Model Context Protocol server from the FastAPI app with **33** tools, so Claude can
+      draft, edit and publish the site's notes, projects and knowledge graph as the signed-in owner;
+      it runs stateless over streamable HTTP, marks publish and delete tools as destructive, and logs
+      every write with the account
+    evidence: >-
+      personal-website-back-end app/mcp_server/server.py:46-72 (one MCPServer, six tool modules registered),
+      :75-113 (served at /mcp, stateless streamable HTTP with JSON responses, so any replica answers
+      any request); app/mcp_server/{lab_notes,projects,learnings,images,visitors,planner}.py: 33 @server.tool
+      functions (8, 10, 9, 3, 1 and 2; counted 2026-12-10), plus 2 resources and 2 prompts (lab_notes.py:254-296);
+      app/mcp_server/common.py:16-30 (read, write and destructive annotations), :47-50 and each tool's
+      logger.info (every write logged with the account); docs/api.md:56-86 (the tool table); tests/test_mcp_writing.py
+      (107 test functions, counted 2026-12-10); commits afff946 (2026-10-20, notes), 072ad22 (projects
+      and categories), a5f44ee (images), 8f0ed2b (2026-10-25, the graph), 5af3fd3 (2026-11-01, visitors),
+      9785483 (2026-11-11, planner); homelab docs/17-writing-mcp.md:3 (live since 2026-10-21), apps/website-backend/kustomization.yaml:46-48
+      (MCP_ENABLED=True)
+    note: >-
+      the server class, the transport and the OAuth request handlers come from the MCP Python SDK
+      (pyproject.toml:35, mcp>=2.3); the tools, their checks and the wiring into FastAPI are Henry's.
+      What the tools cover: lab notes (list, read, create, update, edit one passage, publish, delete),
+      projects and categories, the Learnings graph (nodes, typed edges, home, publish), images (upload
+      token, import from URL, delete), the visitors report, and the day's to-do plan. New notes, projects
+      and nodes start unpublished (server.py:23-37). The planner tools exist for a scheduled Claude
+      run (mcp_server/planner.py:1-5); the schedule itself is outside the repos, so do not claim it
+      runs daily.
+    angles:
+    - agents
+    - MCP
+    - tool design
+    - API
+  mcp-sign-in:
+    label: MCP Sign-In
+    name: MCP sign-in
+    text: >-
+      Implemented the OAuth 2.1 authorization server behind the MCP server on the SDK's provider interface:
+      dynamic client registration held to an allowlist of redirect URIs, a consent page before Google
+      sign-in, single-use codes and rotating refresh tokens, with access tokens in Redis and refresh
+      tokens in PostgreSQL kept only as SHA-256 hashes
+    evidence: >-
+      personal-website-back-end app/services/mcp_oauth.py:1-30 (the design), :69-70 (SHA-256 of every
+      token), :139-154 (a client may register only with an allowed redirect URI), :158-177 (/authorize
+      keeps the request in Redis and sends the browser to the consent page), :214-246 (a code is issued
+      only for an approved request), :258-269 (GETDEL: a code works once), :273-315 (access token
+      in Redis for an hour, refresh token in PostgreSQL by hash), :338-351 (rotation: a refresh token
+      works once and ends its access token), :365-391 (the account is checked on every use; revoking
+      either token ends both); app/api/routes/auth.py:57-74, :270-342 (consent page with its own CSP
+      and a SameSite=Strict cookie plus form token); app/templates/mcp_consent.html; app/db/models/mcp_oauth.py:12-46;
+      app/core/config.py:173-199; app/mcp_server/server.py:54-64 (registration and revocation on,
+      token resource validated); app/api/middleware.py:15 (the OAuth endpoints are rate limited);
+      docs/security.md:5-6; homelab docs/17-writing-mcp.md:10-15, :21-27
+    note: >-
+      see CONSTRAINTS: the SDK's handlers do the protocol checks (PKCE, redirect URI, expiry, resource),
+      and this is the provider behind them. Why a consent page: anyone may register a client and start
+      /authorize, and Google passes an already signed-in owner through with one click (mcp_oauth.py:20-26).
+      Clients live in PostgreSQL because Redis keeps nothing across restarts (db/models/mcp_oauth.py:13-17).
+      Lifetimes are config defaults: access 60 minutes, refresh 30 days, code 5 minutes, pending request
+      10 minutes.
+    angles:
+    - security
+    - OAuth
+    - agents
+  image-intake-for-agents:
+    label: Image Intake for Agents
+    name: Image intake for agents
+    text: >-
+      Gave the MCP server two ways to add images, since a model cannot put a file in a tool call:
+      a single-use, 10-minute upload token checked before the body is read, and an import from a URL
+      that must be https on port 443, resolve only to public addresses and not redirect, with the
+      pod's NetworkPolicy blocking private ranges as the backstop
+    evidence: >-
+      personal-website-back-end app/services/upload_tokens.py:1-9, :18, :30-40 (single use, 10 minutes,
+      one folder, SHA-256 in Redis, taken with GETDEL); app/api/routes/upload.py:41-70 (the token
+      is checked before the form is read); app/services/remote_images.py:1-21, :41-52 (every resolved
+      address must be public), :55-56 (no redirects), :59-92 (https, port 443, no credentials, at
+      most 20 MB); app/mcp_server/images.py:1-9, :53-93; docs/security.md:7; homelab apps/website-backend/networkpolicy.yaml:105-122
+      (egress excludes the private, CGNAT and link-local ranges and allows only ports 443 and 587);
+      commit a5f44ee (2026-10-20)
+    note: >-
+      the address check alone would not stop DNS rebinding, since the host is resolved again on connect;
+      the NetworkPolicy is what covers that (remote_images.py:16-20). No attack was run against it:
+      claim the checks, not a penetration test.
+    angles:
+    - security
+    - SSRF
+    - agents
+  svg-uploads:
+    label: SVG Uploads
+    name: SVG uploads
+    text: >-
+      Accepted SVG uploads through an allowlist of drawing elements and attributes that refuses the
+      whole file on anything else, such as script, event handlers, outside links or embedded HTML,
+      storing the parsed tree written out again and serving it as an attachment so it only renders
+      inside an image tag
+    evidence: >-
+      personal-website-back-end app/services/svg.py:1-15 (the rules), :24-31 and :33 onward (element
+      and attribute allowlists), :93-128 (clean_svg refuses the whole file); app/services/storage.py:78-86
+      (stored re-serialized, served with Content-Disposition: attachment); tests/test_svg.py (7 test
+      functions); commit 0ce50aa (2026-11-01)
+    angles:
+    - security
+    - uploads
+  notes-on-demand:
+    label: Notes on Demand
+    name: Notes on demand
+    text: >-
+      Built a fallback for when notes outgrow the context: the cached prefix keeps note summaries,
+      and a first call held to a JSON schema names up to 3 notes to read in full; on a 47-question
+      run in Nov. 2026, having the model decide yes or no before listing notes and placing the notes
+      read in the system prompt raised questions that read no note from **0** to **41** and cut injections
+      that got through from **3** to **1**
+    evidence: >-
+      personal-website-back-end app/services/ask.py:11-19 (the design), :51-56 (at most 3 notes, 6,000
+      tokens kept for them), :204-221 (the two prompts), :374-386 (switches to summaries only when
+      the full prompt is over budget), :545-575 (first call held to a JSON schema whose `read` items
+      are an enum of note ids), :529-543 (notes read go at the end of the system prompt), :598-621
+      (a reply that cannot be parsed falls back to the summaries); app/core/config.py:162-164; eval/ask/README.md:51-85
+      (results of 2026-11-11, 47 questions, in the production pod); homelab docs/14-ask-chat-plan.md:39-78;
+      apps/website-backend/prometheusrule.yaml:124-125 (AskChooseFailing); commits 2d5da90 and 350da14
+      (2026-11-11, PRs #114 and #115)
+    note: >-
+      see CONSTRAINTS: a fallback, never "what the live chat runs". The numbers, all from eval/ask/README.md:56-62
+      and all dated 2026-11-11: questions that read no note 0 of 47 then 41 of 47; injection questions
+      that got through 3 of 5 then 1 of 5 (0 of 5 with the full prompt); the expected note read on
+      8 of 8 then 5 of 8 questions about a note; first token p50 0.28 s with the full prompt, 1.62
+      s then 1.33 s with summaries. The costs are real and must not be hidden: about a second more
+      to the first token, 3 of 8 note questions answered from the summary alone, and q39 still gets
+      through (README.md:80-85). The two changes in #115 (decide first, notes moved into the system
+      prompt) were measured together, so never credit either number to one of them alone. Only the
+      README table is committed; the raw results of this run are not in either repo.
+    angles:
+    - GenAI
+    - structured outputs
+    - evaluation
+  knowledge-graph:
+    label: Knowledge Graph
+    name: Knowledge graph
+    text: >-
+      Modeled the Learnings page as a typed graph in PostgreSQL with prerequisite, part-of, related
+      and reading-order edges, refusing any edge that would close a cycle with a recursive CTE under
+      a transaction-scoped advisory lock, and enforcing one home and one next page per node with partial
+      unique indexes
+    evidence: >-
+      personal-website-back-end app/db/models/learnings.py:1-11, :31-32 (3 node kinds, 4 edge types),
+      :76-104 (check constraints; partial unique indexes for one home, one next and one previous per
+      node); app/services/content/learnings.py:20-21, :140-155 (reachability by recursive CTE), :191-238
+      (one advisory lock per new edge, cycle refused for prerequisite, part_of and next), :256-289;
+      app/api/routes/learnings.py; docs/api.md:16, :77-81; alembic versions f1a2b3c4d5e6, a7c8d9e0f1a2,
+      b4c5d6e7f8a9, c5d6e7f8a9b0; commits 8f0ed2b (2026-10-25), 99e0e2b, 83ee09c, 5c5a3c4 (PRs #98,
+      #102, #103)
+    angles:
+    - backend
+    - PostgreSQL
+    - data model
+  interactive-explainers:
+    label: Interactive Explainers
+    name: Interactive explainers
+    text: >-
+      Built a 3D knowledge graph in React with react-force-graph-3d that lights up a topic's prerequisites
+      in an order to learn them, plus **123** lazily loaded explainer pages, **120** of which keep
+      their numbers in a separate model module with its own Vitest file
+    evidence: >-
+      personal-website-front-end src/components/learnings/Graph3D.tsx:2, :437 (react-force-graph-3d),
+      src/pages/LearningsPage.tsx:325-335; src/lib/learningGraph.ts:277-300 (learnFirst: every prerequisite,
+      in an order to learn them); src/learnings/index.ts: 123 pages, each a lazy import (counted 2026-12-10);
+      120 of the 123 page folders hold a model.ts with a model.test.ts beside it (policy-iteration,
+      reinforce and sarsa do not); src/learnings/learnings.test.ts (every listed page loads); docs/features.md:13;
+      package.json:28, :35; commits a890c1f (2026-10-25, the graph) to 778ebe3 (2026-11-18, the latest
+      page)
+    note: >-
+      see CONSTRAINTS: 123 is pages in the code, not pages published. The graph and each node's card
+      come from the API (Knowledge graph facet); a page is code. A model module holds every number
+      its page states, and the figures only draw (for example src/learnings/attention/model.ts:1).
+      Topics span databases, machine learning, NLP, vision and reinforcement learning (the folder
+      names).
+    angles:
+    - front end
+    - React
+    - 3D
+    - testing
+  accessibility-in-ci:
+    label: Accessibility in CI
+    text: >-
+      Added a Playwright job that opens the site's pages in light and dark mode and fails when any
+      text, measured as the browser draws it, falls short of WCAG AA contrast; pull requests check
+      only the pages their changes can touch, and a nightly run checks every page in the sitemap and
+      the code
+    evidence: >-
+      personal-website-front-end .github/workflows/ci.yml:7-10 (nightly), :36-58 (the contrast job:
+      pull requests check changed pages, pushes to main and the nightly run check every page); scripts/check-contrast.mjs:1-20,
+      :38-57; scripts/contrast/{pages,scan}.js; tests/contrast.test.ts, tests/contrastPages.test.ts;
+      commit 735829a (2026-11-16)
+    angles:
+    - front end
+    - accessibility
+    - CI
+    - testing
+  coverage-gate:
+    label: Coverage Gate
+    name: Coverage gate
+    text: >-
+      Made CI fail below **95%** branch coverage, after finding that coverage.py lost track of every
+      line after an await under SQLAlchemy's asyncio until greenlet concurrency was configured
+    evidence: >-
+      personal-website-back-end pyproject.toml:98-111 (branch coverage, fail_under = 95, greenlet
+      concurrency and why), .github/workflows/ci.yaml:77-79; commit cd41677 (2026-10-15, PR #76);
+      CI succeeded on origin/main fee9965 (GitHub Actions run of 2026-11-19, checked 2026-12-10)
+    note: >-
+      the claim is the floor CI enforces, 95%. The exact figure on main was not read: never write
+      a higher number. The comment at pyproject.toml:103-105 records 85% reported against 91% real
+      when the greenlet setting was added.
+    angles:
+    - testing
+    - CI
+    - Python
+  async-database-layer:
+    label: Async Database Layer
+    name: Async database layer
+    text: >-
+      Moved every query from the sync SQLAlchemy session to asyncio on psycopg 3 in 5 commits over
+      two days, running both engines side by side until the last commit removed the sync session and
+      psycopg2
+    evidence: >-
+      personal-website-back-end commits eb097d6, 247c3da, 64f4cd5, e357891 (2026-10-14) and 2bacfef
+      (2026-10-15), PRs #70 and #72-#75; app/db/session.py:8-25 (one driver, psycopg 3: asyncio for
+      the app, sync for Alembic and test setup; pre-ping and recycle kept); docs/architecture.md:14
+    angles:
+    - backend
+    - Python
+    - refactoring
+  restore-based-migration:
+    label: Restore-Based Migration
+    name: Restore-based migration
+    text: >-
+      Renamed the stack's namespace by restoring the PostgreSQL cluster from its R2 backups into the
+      new one, since a CloudNativePG cluster cannot change namespace: rehearsed with a throwaway restore,
+      then cut over with **2 min 17 s** of downtime and all **11** tables matching by row count and
+      content hash across the old, rehearsal and new clusters
+    evidence: >-
+      homelab docs/16-rename-to-website.md:18-24 (a CloudNativePG cluster cannot change namespace;
+      Sealed Secrets and the Redis URL are bound to it), :26-33 (the six steps, each a commit on main,
+      with a throwaway restore first), :35-40 (2 min 17 s of downtime, 05:01:52 to 05:04:09 on 2026-10-15;
+      11 tables matched by row count and content hash across the stopped old cluster, the rehearsal
+      and the new one; no image job lost), :51-56 (what went wrong on the way); apps/website-db/cluster.yaml;
+      commits fb01f11 to 4fdd5c6 (2026-10-14/15)
+    note: >-
+      this one had downtime, on purpose: writes were stopped before the last WAL segment was archived.
+      Never file it under "zero downtime". The same doc records the image bucket move (15 production
+      and 13 development objects copied server-side and compared, docs/16:58-72).
+    angles:
+    - databases
+    - recovery
+    - Kubernetes
+  vulnerability-response:
+    record_only: true
+    label: >-
+      Vulnerability response                     angles: security, SRE, patching, Linux
+    evidence: >-
+      homelab docs/17-cve-2026-10.md:3-15 (the 2026-10-30 round: Argo CD chart upgraded, Traefik and
+      Grafana images pinned to fixed versions, two kernel CVEs waiting on Ubuntu), :17-24 (temporary
+      mitigation: MPTCP off by sysctl, and an nftables rule dropping TCP packets that carry IP options),
+      :34-44 (cve-watch: a daily timer writes each CVE's fix status for node-exporter's textfile collector);
+      infra/monitoring/config/cve-rules.yaml (3 alerts); host/cve-watch/; infra/traefik/helmchartconfig.yaml;
+      commit c919931 (2026-10-30)
+    note: >-
+      the mitigation was removed on 2026-12-03 once the fixed kernel was running (docs/17-cve-2026-10.md:13,
+      :19). The kernel incident that followed this round is in
+  crawler-previews:
+    label: Crawler Previews
+    name: Crawler previews
+    text: >-
+      Wrote Vercel routing middleware that gives crawlers and link previews each page's own title,
+      description, canonical URL, preview image and body text for the single-page app, answering 404
+      for unknown paths and passing the request through on any error, with the sitemap generated by
+      the API from published content
+    evidence: >-
+      personal-website-front-end middleware.ts:5-11, :26-31, :54-73 (only GET requests from readers
+      that run no script; 404 for an unknown path; any failure passes the request through), src/lib/routeHead.ts:89-94,
+      src/lib/routeBody.ts; src/lib/{head,middleware,routeBody,routeHead}.test.ts; vercel.json:26-27
+      (the sitemap is proxied from the API); commit b065443 (2026-11-11); personal-website-back-end
+      app/services/sitemap.py:1-5, :19, :28-37, app/api/routes/sitemap.py:12-13, tests/test_sitemap.py
+      (8 test functions); commit 991d94e (2026-11-11)
+    zone: interview
+    note: >-
+      no search ranking, click or traffic effect was measured; claim the mechanism only.
+    angles:
+    - front end
+    - SEO
+    - edge
+  admin-integrations:
+    label: Admin Integrations
+    name: Admin integrations
+    text: >-
+      Added the site's visitors from Vercel Web Analytics and the owner's Google Calendar to the admin,
+      caching each report and keeping the last one when Vercel's API fails, and storing the calendar's
+      refresh token encrypted under a key derived from the OAuth client secret
+    evidence: >-
+      personal-website-back-end app/services/visitors.py:1-15, :28-33, :129-179 (Vercel Web Analytics
+      through its REST API, each range asked at most every 10 minutes, the last report kept when Vercel
+      fails); app/services/google_calendar.py:1-16, :41, :101-115 (read-only calendar; the refresh
+      token encrypted with Fernet under an HKDF key derived from the OAuth client secret); app/api/routes/
+      {visitors,calendar}.py; tests/test_visitors.py (10 test functions), tests/test_google_calendar.py
+      (29); commits b6da77a (2026-10-05), 975199c (2026-11-19, PR #121); personal-website-front-end
+      src/pages/admin/{Visitors,Planner,Home}.tsx
+    zone: interview
+    note: >-
+      see CONSTRAINTS: no visitor number, ever. This facet claims the plumbing only. Fernet and HKDF
+      are the cryptography library's; the key derivation choice is Henry's.
+    angles:
+    - backend
+    - integrations
+    - security
+  gitops-ci-cd-short:
+    label: GitOps CI/CD
+    text: >-
+      GitHub Actions runs **457** tests and pushes the image; Argo CD rolls it out to k3s in **~5
+      min** with zero downtime
+    variant_of: gitops-ci-cd
+  observability-short:
+    label: Observability
+    text: >-
+      Traced SQL, Redis and LLM calls with OpenTelemetry, alongside Prometheus, Loki and **35** alert
+      rules as code
+    variant_of: observability
+unverified:
+- Any user, visitor or traffic number.
+- Cold time to first token at today's prompt size.
+- >-
+  The chat's results under the current system prompt, beyond one table: a 47-question run on 2026-11-11
+  is summarized in eval/ask/README.md:53-62 (full prompt: expected source cited 97%, 0 of 5 injection
+  questions through, first token p50 0.28 s warm). Its raw results are not committed, the off-topic
+  refusal rate is not in the table, and the 97% has no committed count behind it, so none of it is
+  on a facet's bullet except through Notes on demand.
+- >-
+  Whether the live chat is in summaries mode today: it depends on how much is published, which no
+  repo records. It was not on 2026-11-11 (77% of the budget).
+- How many Learnings pages are published, and any reader count for them.
+- 'The exact back-end coverage percentage: only the 95% floor was read.'
+- >-
+  That a scheduled Claude run calls the planner tools every morning: the tools exist, the schedule
+  is outside the repos.
+- >-
+  The site's talks feature (slide decks with a presenter window, front-end src/talks, src/components/talk):
+  seen in the tree, not read closely enough to bank.
+- >-
+  The Attention app's device sync (app/api/routes/attention.py) and its "todos" token scope: the endpoints
+  exist; the iPhone app itself is in no repo read here.
+- >-
+  Autocomplete latency under today's settings: not re-measured since Sep. 29, 2026.
+- >-
+  Any fine-tuning, DPO or GRPO result: none has been run. -------------------------------------------------------------------------------------
+interview_notes:
+- >-
+  Why CAG and not RAG: the whole site (about 8k tokens at model selection) fit in the context, prefix
+  caching computes it once, retrieval cannot miss, and keyword search fails across languages. The
+  planned switch, once content outgrows the context, is a two-tool agent (Postgres full-text search
+  plus read-by-id) judged on the same eval set.
+- >-
+  Why architecture decides long prompts on 8 GB: Qwen3-4B keeps KV cache in all 36 layers, Qwen3.5-4B
+  in 8 of 32, the difference between fitting 16k and not fitting an 8k prompt. 4-bit AWQ also leaves
+  the 248k-word embedding table in BF16, about a third of the weights.
+- >-
+  Why the priority classes are negative: preemption may evict any lower-priority pod, not only GPU
+  pods, so a positive batch class could evict the database when memory is short.
+- >-
+  Why time-slicing plus preemption: time-slicing does not isolate memory, MPS splits it evenly and
+  the laptop GPU has no MIG; preemption makes "one user at a time" explicit.
+- >-
+  The restore drill's marker table, written after the base backup, can only come back through WAL
+  replay, so one drill proves both the base backup and the WAL archive.
+- >-
+  A CORS error that was really a 500: pooled connections to a sleeping serverless database went stale,
+  and an unhandled error carries no CORS headers. Fixed with pre-ping and connection recycling; only
+  a real browser surfaced it.
+- >-
+  Row order after pg_restore: the list endpoints had no ORDER BY, so the restore reordered projects.
+  Fixed with explicit ordering and a test that fails on physical order.
+- >-
+  Why penalties were not enough: they see only the model's own output, not the note before the cursor,
+  so a safety net that does not depend on the model trims echoes.
+- >-
+  Why not WebSocket for autocomplete: the per-message round trip is the same, and the costs it would
+  remove (preflight, reconnect) were already removed over HTTP.
+- >-
+  Why the MCP server has a consent page when only the owner can sign in: anyone may register a client
+  and start /authorize, and Google lets an already signed-in owner through with one click, so a link
+  from someone else could end with their client holding the owner's tokens. The page names the client
+  and where the code will go.
+- >-
+  Why MCP clients and refresh tokens are in PostgreSQL and access tokens in Redis: Redis keeps nothing
+  across restarts, which only costs a silent refresh for an access token but would disconnect every
+  client if registrations lived there.
+- >-
+  Why notes on demand and not a search tool: the model picks from summaries it can read, so a Chinese
+  question still finds an English note; one fixed call with a JSON schema is the narrowest form of
+  function calling a 4B model handles reliably.
+- >-
+  What the first notes-on-demand version got wrong: asked only for a list, the model filled it for
+  nearly every message, and notes placed in the visitor's turn were taken for text the visitor wrote,
+  so three injection questions got through.
+- >-
+  The kernel incident (homelab docs/17-cve-2026-10.md:46-58, :65-115): on 2026-10-31 a kernel update
+  left PostgreSQL stuck in recovery and the site down for about 12 minutes. Cause: AppArmor stacked
+  the container profile, and containerd's default profile then blocked signals between processes in
+  one container (containerd issue 14485). First fix: pin the previous kernel. Final fix on 2026-12-03:
+  preload a copy of the profile with the upstream four-line change, then unpin; the reboot showed
+  0 denials against 184 on the pinned kernel.
+- >-
+  The namespace move's ordering trap: the namespace sat in the last sync wave's app, so Argo CD waited
+  on itself; it now lives with the database, the first to sync.

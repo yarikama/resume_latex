@@ -1,41 +1,30 @@
-#!/usr/bin/env python3
-"""Check the project bank and every resume module that draws on it.
+#!/usr/bin/env -S uv run --quiet
+# /// script
+# dependencies = ["pyyaml"]
+# ///
+"""Check the data every resume is generated from, and the legacy modules that cite it.
 
-content/bank/projects/<id>.tex is the complete record of one project: every
-facet that could go on a page, each with the evidence behind it, plus the
-constraints any wording has to respect. It is the source of truth for project
-facts. A resume never \\inputs it. A module under content/resume/ or
-content/customized/ picks facets from it and says so on its first line:
+data/projects/<id>.yml is the complete record of one project and
+data/experience/<id>.yml of one job: a card, the constraints any wording has to
+respect, and one facet per claimable bullet with the evidence behind it. They
+are the source of truth; tools/gen-resume.py writes resumes from them.
 
-    % bank: agentic-hybrid-rag
+  Data files   The card is complete and well formed, every facet has a page
+               wording and either its evidence or the facet it is a variant
+               of, and every general resume spec in data/resumes/ resolves.
 
-The bank is only worth having if nothing escapes it, so this checks both
-directions:
+  Legacy       Modules under content/resume/ and content/customized/ are what
+               sent applications were built from. Each one with a live entry
+               still carries `% bank: <id>` on line 1 and must agree with the
+               card on dates and, for a project, on its link.
 
-  Bank files   The card at the top of each file (id, title, dates, link, team,
-               status, tech, signals, summary, verified) is complete and well
-               formed, every FACET names its evidence, and nothing below the
-               UNVERIFIED line is a live \\resumeItem.
-
-  Experience   content/bank/experience/<id>.tex is the same kind of record for one
-               job. Every module with a live \\resumeEntry for that employer
-               carries the marker and agrees on dates; a module in the general
-               pool must also be `% synced:` (line 2) to the card's `revised`
-               date, so a lane that an edit skipped shows up here.
-
-  Modules      Every file with a live \\resumeProjectEntry carries a marker that
-               resolves to a bank file, and its dates and link agree with the
-               card. A module that disagrees with its card is how one wrong
-               date range reached fifteen resumes.
-
-  Public repo  A bank file never names a company or an application, never holds
-               a path into applications/ or content/customized/, and never
-               holds a secret. The company list is read at runtime from the
-               directory names, so it is never written down in this repo.
+  Public repo  A project file never names a company or an application, never
+               holds a path into applications/ or content/customized/, and no
+               data file holds a secret. The company list is read at runtime
+               from the directory names, so it is never written down here.
 
   Retracted    Phrases listed in content/bank/private/retracted.txt (gitignored)
-               must not reappear anywhere under content/, comments included: a
-               commented-out bullet is one edit away from a page.
+               must not reappear anywhere under content/ or data/.
 
 --list prints every card instead. It is the catalog to read before choosing
 which projects go on a resume.
@@ -58,9 +47,12 @@ import re
 import sys
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parent.parent
-BANK = ROOT / "content" / "bank" / "projects"
-EXP_BANK = ROOT / "content" / "bank" / "experience"
+BANK = ROOT / "data" / "projects"
+EXP_BANK = ROOT / "data" / "experience"
+SPECS = ROOT / "data" / "resumes"
 PRIVATE = ROOT / "content" / "bank" / "private"
 RETRACTED = PRIVATE / "retracted.txt"
 GENERIC_WORDS = PRIVATE / "not-companies.txt"
@@ -110,7 +102,7 @@ SECRET_RES = (
 )
 FORBIDDEN_PATHS = ("customized/", "applications/", "/Users/")
 
-# Directory names that are technology names too, so a bank file may use them.
+# Directory names that are technology names too, so a data file may use them.
 # Everything else under applications/ and content/customized/ is treated as a
 # company name. A word too generic to mean a company on its own, such as the
 # first word of a hyphenated name, goes in content/bank/private/not-companies.txt
@@ -222,136 +214,140 @@ def company_names():
     return sorted(n for n in names if n not in allowed)
 
 
-def parse_bank(path, companies, today, keys=CARD_KEYS, optional=frozenset()):
-    """Return (card, issues) for one bank file."""
-    lines = read_lines(path)
-    card, issues = {}, []
-
-    # The card: everything above the first "% ---" rule. Keys are read only up to
-    # the CONSTRAINTS heading, so a constraint that happens to start with
-    # "word:" is never mistaken for a card key.
-    i, last_key, in_constraints = 0, None, False
-    while i < len(lines) and not RULE_RE.match(lines[i].strip()):
-        line = lines[i].strip()
-        if CONSTRAINTS_RE.match(line):
-            in_constraints = True
-        if in_constraints:
-            i += 1
-            continue
-        m = KEY_RE.match(line)
-        if m:
-            key, val = m.group(1), m.group(2).strip()
-            if key not in keys:
-                issues.append(f"line {i + 1}: unknown card key '{key}'")
-            elif key in card:
-                issues.append(f"line {i + 1}: card key '{key}' given twice")
-            card[key] = val
-            last_key = key
-        else:
-            c = CONT_RE.match(line)
-            if c and last_key:
-                card[last_key] += " " + c.group(1).strip()
-            else:
-                last_key = None
-        i += 1
-    if i == len(lines):
-        issues.append("no '% ---' rule: the card never ends, so no facets follow it")
-
-    for key in keys:
-        if not card.get(key) and key not in optional:
-            issues.append(f"card is missing '{key}'")
-    if not ID_RE.match(path.stem):
-        issues.append(f"filename '{path.name}' is not kebab-case")
-    if card.get("id") and card["id"] != path.stem:
-        issues.append(f"id '{card['id']}' does not match the filename '{path.stem}'")
-    if card.get("dates") and not DATES_RE.match(norm_dates(card["dates"])):
-        issues.append(f"dates '{card['dates']}' is not 'Mon. YYYY[ -- Mon. YYYY|Present]'"
-                      " (May takes no period)")
-    if card.get("link"):
-        _, private, problem = card_links(card["link"])
-        if problem:
-            issues.append(problem)
-        for url in private:
-            issues.append(f"links to a private repo, so a reader gets a 404: {url}")
-    for key in ("spans",):
-        if card.get(key) and not DATES_RE.match(norm_dates(card[key].split(" (")[0])):
-            issues.append(f"{key} '{card[key]}' does not start with a date range")
-    if card.get("revised") and not re.match(r"\d{4}-\d{2}-\d{2}$", card["revised"]):
-        issues.append("revised is not an ISO date (YYYY-MM-DD)")
-    if card.get("team") and not TEAM_RE.match(card["team"]):
-        issues.append(f"team '{card['team'][:40]}' does not start with 'solo' or 'N-person'")
-    if card.get("status") and card["status"] not in STATUSES:
-        issues.append(f"status '{card['status']}' is not one of {', '.join(sorted(STATUSES))}")
-    if card.get("verified"):
-        m = re.match(r"(\d{4}-\d{2}-\d{2})\b", card["verified"])
-        if not m:
-            issues.append("verified does not start with an ISO date (YYYY-MM-DD)")
-        else:
-            age = (today - dt.date.fromisoformat(m.group(1))).days
-            if age > STALE_DAYS:
-                issues.append(f"verified {age} days ago: re-check the facts against the repo")
-
-    # Facets, then the UNVERIFIED and INTERVIEW NOTES zones.
-    zone, facet, facet_line, has_evidence, n_facets = "facets", None, 0, False, 0
-
-    def close_facet():
-        if facet is not None and not has_evidence:
-            issues.append(f"line {facet_line}: FACET '{facet}' has no Evidence line")
-
-    for k in range(i, len(lines)):
-        raw = lines[k].strip()
-        code, _ = split_comment(lines[k])
-        m = FACET_RE.match(raw)
-        if m:
-            close_facet()
-            facet, facet_line, has_evidence = m.group(1).strip(), k + 1, False
-            n_facets += 1
-            if zone != "facets":
-                issues.append(f"line {k + 1}: FACET below the {zone.upper()} line")
-            continue
-        if UNVERIFIED_RE.match(raw) or NOTES_RE.match(raw):
-            close_facet()
-            facet = None
-            zone = "unverified" if UNVERIFIED_RE.match(raw) else "interview notes"
-            continue
-        if EVIDENCE_RE.match(raw):
-            has_evidence = True
-            continue
-        if not code.strip():
-            continue
-        if LIST_MACRO_RE.search(code):
-            issues.append(f"line {k + 1}: list macro in a bank file; facets are bare "
-                          "\\resumeItem lines, so an accidental \\input fails loudly")
-        if ITEM_RE.search(code):
-            if zone != "facets":
-                issues.append(f"line {k + 1}: live \\resumeItem below the {zone.upper()} line")
-            elif facet is None:
-                issues.append(f"line {k + 1}: \\resumeItem outside any FACET")
-    close_facet()
-    if n_facets == 0:
-        issues.append("no FACET: the bank file records nothing claimable")
-
-    body = code_of(lines[i:])
-    for m in ITEM_RE.finditer(body):
-        content, _ = braced(body, m.end())
-        if content is None:
-            snippet = body[m.end():m.end() + 50].replace("\n", " ")
-            issues.append(f"\\resumeItem with unbalanced braces near '{snippet}'")
-
-    # Public-repo safety: the whole file, comments included.
-    text = "\n".join(lines)
+def scan_public(path, companies, issues, names=True):
+    text = path.read_text(encoding="utf-8")
     for frag in FORBIDDEN_PATHS:
         if frag in text:
-            issues.append(f"contains '{frag}': a bank file must not point into "
+            issues.append(f"contains '{frag}': a data file must not point into "
                           "per-application material")
     for label, rx in SECRET_RES:
         if rx.search(text):
             issues.append(f"contains what looks like {label}")
-    for name in companies:
-        if re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", text, re.I):
-            issues.append(f"names '{name}', which is an application directory here; "
-                          "the bank is public and names no company")
+    if names:
+        for name in companies:
+            if re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", text, re.I):
+                issues.append(f"names '{name}', which is an application directory here; "
+                              "the bank is public and names no company")
+
+
+def check_facets(d, issues):
+    facets = d.get("facets") or {}
+    if not facets:
+        issues.append("no facets: the file records nothing claimable")
+    for fid, f in facets.items():
+        if not ID_RE.match(fid):
+            issues.append(f"facet id '{fid}' is not kebab-case")
+        if "text" not in f and "tex" not in f and not f.get("record_only"):
+            issues.append(f"facet '{fid}' has no page wording")
+        if f.get("variant_of"):
+            if f["variant_of"] not in facets:
+                issues.append(f"facet '{fid}' is a variant of '{f['variant_of']}', which does not exist")
+        elif not f.get("evidence"):
+            issues.append(f"facet '{fid}' has neither evidence nor variant_of")
+
+
+def load_project(path, companies, today):
+    """Return (card, issues); the card has the shape the module checks expect."""
+    d = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    issues = []
+    for key in ("id", "title", "dates", "team", "status", "tech", "signals", "summary", "verified"):
+        if not d.get(key):
+            issues.append(f"card is missing '{key}'")
+    if d.get("id") != path.stem:
+        issues.append(f"id '{d.get('id')}' does not match the filename '{path.stem}'")
+    dates = str(d.get("dates", "")).replace("\u2013", "--")
+    if dates and not DATES_RE.match(norm_dates(dates)):
+        issues.append(f"dates '{d.get('dates')}' is not 'Mon. YYYY[ – Mon. YYYY|Present]'")
+    links = d.get("links") or []
+    if not links and not d.get("no_link_reason"):
+        issues.append("no links and no no_link_reason")
+    for l in links:
+        if l.get("visibility") == "private":
+            issues.append(f"links to a private repo, so a reader gets a 404: {l.get('url')}")
+    if d.get("team") and not TEAM_RE.match(str(d["team"])):
+        issues.append(f"team '{str(d['team'])[:40]}' does not start with 'solo' or 'N-person'")
+    if d.get("status") and d["status"] not in STATUSES:
+        issues.append(f"status '{d['status']}' is not one of {', '.join(sorted(STATUSES))}")
+    m = re.match(r"(\d{4}-\d{2}-\d{2})\b", str(d.get("verified", "")))
+    if d.get("verified") and not m:
+        issues.append("verified does not start with an ISO date (YYYY-MM-DD)")
+    elif m and (today - dt.date.fromisoformat(m.group(1))).days > STALE_DAYS:
+        issues.append(f"verified {(today - dt.date.fromisoformat(m.group(1))).days} days ago: "
+                      "re-check the facts against the repo")
+    check_facets(d, issues)
+    scan_public(path, companies, issues)
+    card = dict(d)
+    card["dates"] = dates
+    card["link"] = ("; ".join(f"{l['url']} ({l['visibility']})" for l in links) if links
+                    else "none -- " + str(d.get("no_link_reason", "")))
     return card, issues
+
+
+def load_experience(path):
+    d = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    issues = []
+    for key in ("id", "company", "dates", "location", "titles", "constraints"):
+        if not d.get(key):
+            issues.append(f"card is missing '{key}'")
+    if d.get("id") != path.stem:
+        issues.append(f"id '{d.get('id')}' does not match the filename '{path.stem}'")
+    check_facets(d, issues)
+    scan_public(path, [], issues, names=False)
+    card = dict(d)
+    card["dates"] = str(d.get("dates", "")).replace("\u2013", "--")
+    card["employer"] = d.get("company", "")
+    card["titles"] = "; ".join(d.get("titles") or [])
+    if d.get("spans"):
+        card["spans"] = str(d["spans"]).replace("\u2013", "--")
+    return card, issues
+
+
+def check_specs(projects, jobs):
+    """Every general resume spec names facets, framings and titles that exist."""
+    out = {}
+    sections = yaml.safe_load((ROOT / "data" / "sections.yml").read_text(encoding="utf-8"))
+    def resolve(path):
+        spec = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        if spec.get("extends"):
+            base = resolve(SPECS / f"{spec['extends']}.yml")
+            base.update({k: v for k, v in spec.items() if k != "extends"})
+            return base
+        return spec
+
+    for path in sorted(SPECS.glob("*.yml")):
+        if path.stem.startswith("_"):
+            continue
+        spec, issues = resolve(path), []
+        if not spec.get("output"):
+            issues.append("no `output`")
+        for e in spec.get("experience", []):
+            job = jobs.get(e.get("job"))
+            if job is None:
+                issues.append(f"job '{e.get('job')}' has no data file")
+                continue
+            if e.get("title") not in (job.get("titles") or "").split("; "):
+                issues.append(f"{e['job']}: title '{e.get('title')}' is not one the job lists")
+            for b in e.get("bullets", []):
+                if b not in job.get("facets", {}):
+                    issues.append(f"{e['job']} has no facet '{b}'")
+        for e in spec.get("projects", []):
+            prj = projects.get(e.get("project"))
+            if prj is None:
+                issues.append(f"project '{e.get('project')}' has no data file")
+                continue
+            if prj.get("status") == "retired":
+                issues.append(f"uses '{e['project']}', which is marked retired")
+            if e.get("framing") not in (prj.get("framings") or {}):
+                issues.append(f"{e['project']} has no framing '{e.get('framing')}'")
+            for b in e.get("bullets", []):
+                if b not in prj.get("facets", {}):
+                    issues.append(f"{e['project']} has no facet '{b}'")
+        for key, table in (("summary", "summaries"), ("skills", "skills")):
+            if spec.get(key) and spec[key] not in sections.get(table, {}):
+                issues.append(f"no {key} '{spec[key]}' in data/sections.yml")
+        if issues:
+            out[path] = issues
+    return out
 
 
 def check_modules(cards, exp_ids=frozenset()):
@@ -381,7 +377,7 @@ def check_modules(cards, exp_ids=frozenset()):
             counts[bid] = counts.get(bid, 0) + 1
             card = cards.get(bid)
             if card is None:
-                issues.append(f"marker names '{bid}', which has no bank file")
+                issues.append(f"marker names '{bid}', which has no data file")
                 out[path] = issues
                 continue
             if card.get("status") == "retired":
@@ -424,7 +420,6 @@ def check_experience(cards):
     sent, so they are only checked for marker and dates.
     """
     out, counts = {}, {}
-    general = ROOT / "content" / "resume"
     for root in MODULE_ROOTS:
         if not root.is_dir():
             continue
@@ -461,35 +456,9 @@ def check_experience(cards):
             if date is not None and norm_dates(date) not in allowed:
                 issues.append(f"dates '{norm_dates(date)}' differ from the card's "
                               f"'{card.get('dates')}'")
-            if general in path.parents:
-                titles = [t.strip() for t in card.get("titles", "").split(";")]
-                if title is not None and title.strip() not in titles:
-                    issues.append(f"title '{title.strip()}' is not one the card lists")
-                synced = SYNCED_RE.match(lines[1]) if len(lines) > 1 else None
-                revised = card.get("revised", "")
-                if not synced:
-                    issues.append(f"no '% synced: YYYY-MM-DD' on line 2; the bank was "
-                                  f"revised {revised}, so this module may be behind it")
-                elif revised and synced.group(1) < revised:
-                    issues.append(f"synced {synced.group(1)}, but the bank was revised "
-                                  f"{revised}: re-read the facets and constraints, update "
-                                  "the bullets, then bump the synced date")
             if issues:
                 out[path] = issues
     return out, counts
-
-
-def check_bank_inputs():
-    """No driver or module may \\input a bank file."""
-    paths = []
-    for pattern in DRIVER_GLOBS:
-        paths.extend(ROOT.glob(pattern))
-    paths.extend((ROOT / "content").rglob("*.tex"))
-    out = {}
-    for path in sorted(set(paths)):
-        if BANK_INPUT_RE.search(code_of(read_lines(path))):
-            out[path] = ["\\inputs a bank file; the bank is a record, never a page"]
-    return out
 
 
 def plain(s):
@@ -511,7 +480,7 @@ def check_retracted():
         if line and not line.startswith("#"):
             phrases.append(plain(line).strip())
     out = {}
-    for path in sorted((ROOT / "content").rglob("*.tex")):
+    for path in sorted(list((ROOT / "content").rglob("*.tex")) + list((ROOT / "data").rglob("*.yml"))):
         if PRIVATE in path.parents:
             continue
         text = plain(path.read_text(encoding="utf-8-sig"))
@@ -546,18 +515,17 @@ def main():
     today = dt.date.today()
     companies = company_names()
     cards, bank_issues = {}, {}
-    for path in sorted(BANK.glob("*.tex")):
-        card, issues = parse_bank(path, companies, today)
+    for path in sorted(BANK.glob("*.yml")):
+        card, issues = load_project(path, companies, today)
         cards[path.stem] = card
         bank_issues[path] = issues
     exp_cards = {}
-    if EXP_BANK.is_dir():
-        for path in sorted(EXP_BANK.glob("*.tex")):
-            # An experience file names its employer and clients, as the page does,
-            # so the company scan does not apply to it.
-            card, issues = parse_bank(path, [], today, EXP_KEYS, EXP_OPTIONAL)
-            exp_cards[path.stem] = card
-            bank_issues[path] = issues
+    for path in sorted(EXP_BANK.glob("*.yml")):
+        card, issues = load_experience(path)
+        exp_cards[path.stem] = card
+        bank_issues[path] = issues
+    for path, issues in check_specs(cards, exp_cards).items():
+        bank_issues[path] = issues
     module_issues, counts = check_modules(cards, frozenset(exp_cards))
     exp_issues, exp_counts = check_experience(exp_cards)
 
@@ -566,7 +534,7 @@ def main():
         for bid in sorted(exp_cards):
             c = exp_cards[bid]
             print(f"{bid}  {c.get('dates', '?')}  {c.get('status', '?')}  (experience)")
-            for key in ("employer", "titles", "revised"):
+            for key in ("employer", "titles"):
                 print(f"    {key + ':':<9}{c.get(key, '')}")
             print(f"    modules: {exp_counts.get(bid, 0)}")
             print()
@@ -596,13 +564,10 @@ def main():
     if exp_cards and not exp_issues and not args.quiet:
         n = sum(exp_counts.values())
         print(f"ok   {n} experience module{'s' if n != 1 else ''}, every one linked to "
-              "the bank and synced")
+              "the data")
     if not module_issues and not args.quiet:
         n = sum(counts.values())
         print(f"ok   {n} project module{'s' if n != 1 else ''}, every one linked to the bank")
-
-    for path, issues in check_bank_inputs().items():
-        report(path, issues)
 
     retracted, n_phrases = check_retracted()
     if retracted is None:

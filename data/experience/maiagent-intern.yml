@@ -20,7 +20,7 @@ facets:
     label: Reranker Integration
     text: >-
       Integrated Cohere and BGE open-source rerankers as a customer-selectable retrieval feature,
-      raising RAG precision on large documents by a relative **30%** (Precision@5) and **7%** (Precision@10)
+      raising RAG Precision@5 on large documents by a relative **30%** and Precision@10 by **7%**
     evidence: cv.md Reranker Integration bullet; "relative" user-stated 2026-12-08.
   data-pipeline:
     label: Data Pipeline

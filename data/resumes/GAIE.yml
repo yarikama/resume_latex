@@ -1,4 +1,6 @@
-driver: general_resume/GAIE/Henry_Hsu_GAIE_resume.tex
+extends: _base
+output: general_resume/GAIE/Henry_Hsu_GAIE_resume.tex
+summary: gaie-oss
 experience:
 - job: google-intern
   title: Software Engineering Intern
@@ -24,3 +26,4 @@ projects:
   - cache-augmented-generation
   - eval-driven-model-selection
   - inference-under-8-gb
+skills: gaie

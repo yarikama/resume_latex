@@ -1,0 +1,75 @@
+summaries:
+  gaie-oss: >-
+    Former Software Engineering Intern at **Google** and **Generative AI team lead** who ships production
+    LLM agents, RAG platforms and developer infrastructure, with merged contributions to **LlamaIndex**
+    and **vLLM**. M.C.S. from Rice University with a 4.0 GPA.
+  infra-oss: >-
+    M.C.S. graduate from Rice with a 4.0 GPA, focused on infrastructure: built test infrastructure
+    at **Google** running 400+ suites, cut hotfixes 90% with CI and Elasticsearch cost 35% at a Generative
+    AI startup, and run a self-hosted Kubernetes platform with GitOps.
+  swe: >-
+    Backend engineer who owned the API, data pipeline, and test infrastructure carrying a B2B platform
+    from **3K to 20K** users and enterprise rollouts at **CTBC Bank**, **MSI**, and **HPE**. Optimized
+    140+ APIs (27.7% faster), scaled async pipelines from 3M to 20M+ text chunks, and cut production
+    hotfixes by **90%**; built integration test infrastructure at **Google**. M.C.S. from Rice University
+    with a 4.0 GPA.
+education:
+  rice:
+    school: Rice University - Top 20 U.S. University
+    dates: Aug. 2025 – Dec. 2026
+    degree: 'M.C.S., Computer Science (GPA: 4.00/4.00)'
+    location: Houston, TX
+  nycu:
+    school: National Yang Ming Chiao Tung University (NYCU) - Top 3 Taiwan University
+    dates: Sep. 2020 – Jun. 2024
+    degree: >-
+      B.S., Industrial Engineering and Management (GPA: 4.07/4.30, Two-Time Dean's List)
+    location: Hsinchu, Taiwan
+    note: 'Minor: Computer Science (Domain GPA: 4.13/4.30)'
+skills:
+  gaie:
+  - Languages: Python, Java, C/C++, TypeScript
+    GenAI: LlamaIndex, LangChain, LangGraph, MCP, vLLM
+    Fullstack: Django, FastAPI, React
+  - Databases: PostgreSQL, MongoDB, Redis, Milvus, Elasticsearch
+    Tools: git, Docker, Kubernetes, GitHub Actions, Nginx
+  - Data Science: numpy, pandas, scikit-learn, PyTorch, JAX
+    AWS: Bedrock, EMR, EC2, S3, RDS, ElastiCache, SageMaker
+  infra:
+  - Languages: Python, C/C++, Java, TypeScript, Shell
+    Infra: Kubernetes (k3s), Argo CD, Docker, GitHub Actions, Nginx, Traefik
+  - Observability: Prometheus, Grafana, Loki, Tempo, OpenTelemetry
+    Databases: PostgreSQL, Redis, Elasticsearch, MongoDB, Milvus
+  - Systems: Linux, FreeBSD, vLLM, asyncio, Celery
+    Backend: FastAPI, Django
+    Cloud: AWS (EC2, S3, RDS), Cloudflare (Tunnel, R2), GCP
+  swe:
+  - Languages: Python, Java, C/C++, TypeScript
+    Backend: Django, FastAPI, Express.js
+    Frontend: HTML, CSS, JavaScript, React
+  - APIs: RESTful, WebSocket, Redis Pub/Sub
+    Databases: PostgreSQL, MongoDB, Elasticsearch, Neo4j, Milvus
+    Async: asyncio, Celery
+  - Testing: pytest, JUnit, Vitest
+    DevOps: GitHub Actions, Docker, Kubernetes, git
+    AWS: EC2, S3, RDS
+awards:
+  presidential-hackathon:
+    name: Presidential Hackathon Winner (2024, Top 5 Nationally)
+    url: https://english.president.gov.tw/News/6881
+    text: 'Urban noise agent: structured-output LLM pipeline and tool calling'
+  golden-peak:
+    name: 23rd Golden Peak Award (2025)
+    text: Outstanding Commercial Product, MaiAgent AI Platform
+open_source:
+  vllm:
+    name: vLLM (97K+ stars)
+    url: https://github.com/vllm-project/vllm/pulls?q=is:pr+is:merged+author:yarikama
+    text: >-
+      8 merged PRs: image and video input fixes for Qwen3-VL and InternVL3, GPU-side normalization
+      for Cosmos3-Edge
+  llamaindex:
+    name: LlamaIndex (50K+ stars)
+    url: https://github.com/run-llama/llama_index/pulls?q=is:pr+is:merged+author:yarikama
+    text: >-
+      14 merged PRs across AWS Bedrock, Claude, Elasticsearch, Cohere, OpenAI and MCP client integrations

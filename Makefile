@@ -14,6 +14,17 @@
 # EVERY .tex here is built FROM THE REPO ROOT. TeX resolves \input against the
 # current directory, not the file's own directory, so `cd applications/openai
 # && latexmk ...` breaks. Use make.
+# Resumes are generated. data/resumes/<NAME>.yml (the general resumes) and
+# applications/<slug>/resume.yml (new applications) are specs; tools/gen-resume.py
+# writes each one's .tex from the data under data/. It runs on every `make`, before
+# the wildcards below, and only rewrites a .tex whose content changed, so latexmk
+# rebuilds nothing that did not move. An application without a resume.yml is a
+# legacy hand-written one and is built from its own .tex as before.
+GEN_STATUS := $(shell tools/gen-resume.py --all --quiet >&2 || echo FAIL)
+ifeq ($(GEN_STATUS),FAIL)
+$(error tools/gen-resume.py failed; run it by hand to see why)
+endif
+
 GENERAL_DIRS := $(sort $(dir $(wildcard general_resume/*/Henry_Hsu_*.tex)))
 APP_DIRS     := $(sort $(dir $(wildcard applications/*/Henry_Hsu_*.tex)))
 RESUME_DIRS  := $(GENERAL_DIRS) $(APP_DIRS)
@@ -75,7 +86,7 @@ export FORCE_SOURCE_DATE = 1
 LATEXMK := latexmk -xelatex -interaction=nonstopmode -auxdir=build
 ORPHANS := python3 tools/check-orphans.py
 ATS     := python3 tools/check-ats.py
-BANK    := python3 tools/check-bank.py
+BANK    := tools/check-bank.py
 
 .PHONY: all ats bank check clean cover letters orphans $(RESUME_PDFS) $(LETTER_PDFS)
 

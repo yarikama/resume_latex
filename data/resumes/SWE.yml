@@ -1,4 +1,6 @@
-driver: general_resume/SWE/Henry_Hsu_SWE_resume.tex
+extends: _base
+output: general_resume/SWE/Henry_Hsu_SWE_resume.tex
+summary: swe
 experience:
 - job: google-intern
   title: Software Engineering Intern
@@ -27,3 +29,4 @@ projects:
   bullets:
   - gitops-ci-cd
   - observability
+skills: swe
