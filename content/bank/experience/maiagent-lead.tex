@@ -1,0 +1,109 @@
+% =====================================================================================
+% BANK -- complete record of one job. NEVER \input by a resume.
+% Experience modules pick from here and carry `% bank: <id>` on line 1.
+% The long provenance trail (who said what, when) stays in career-ops' cv.md.
+% Notes unsafe for a public repo: content/bank/private/<id>.md (gitignored).
+% =====================================================================================
+% id:       maiagent-lead
+% employer: MaiAgent Co., Ltd.
+% titles:   Generative AI Team Lead; Backend Engineer; Software Engineer
+% dates:    Dec. 2024 -- Aug. 2025
+% spans:    Sep. 2024 -- Aug. 2025 (an entry that merges the intern term into this role)
+% location: Taipei, Taiwan
+% link:     https://docs.maiagent.ai/maiagent-user-guide/maiagent-user-guide-en/ (public)
+% status:   claimable
+% source:   career-ops cv.md, Work Experience, MaiAgent (Dec. 2024 to Aug. 2025)
+% verified: 2026-12-11 against cv.md, including the facts Henry stated on 2026-12-11
+% revised:  2026-12-11
+%
+% CONSTRAINTS -- every module built from this file inherits them
+%   - Partners: four are clients on the platform; the fifth is a channel partner, with
+%     the platform listed on its cloud marketplace (Henry, 2026-12-11). Never call that
+%     one a client or say it uses the product. On a page the list runs in order of name
+%     recognition, cloud partner first.
+%   - Henry built the async agent loop himself and designed the three-tier memory. The
+%     67% token saving is a rough figure from that memory design.
+%   - LLM evaluation: Henry wired the judge LLM and the hard metrics into the real-time
+%     Ragas scoring. For the DeepEval layer the verb is "led"; never "built" or "wrote"
+%     (reason in the private note). 6 metrics, all customers; four of the six are known
+%     (faithfulness, answer relevancy, context precision, context recall). Attach no
+%     customer count to this work.
+%   - The LlamaIndex pull requests were done on Henry's own time. Never write "at" or
+%     "while at" the company for them. Every resume has an Open Source section, and they
+%     go there.
+%   - Team size is 3 to 5 people in a 10-person startup.
+%   - Cloud operations: the verbs are "helped run", "took part" and "joined decisions";
+%     never "owned", "architected", "led" or "managed" (reason in the private note).
+%   - Elasticsearch: 35% is the cluster's own operating cost against its previous setup,
+%     the only number for that work.
+%   - Client solutions for the bank: no usage or scale figure exists, and the bank's
+%     internal system name is never printed.
+%   - The 90% and 50% hotfix figures: 90% at first, 50% long term. Coverage went from
+%     zero to 67%.
+%   - Style (Henry, 2026-12-10 and 2026-12-11): every bullet is at most two lines on the
+%     page; no parentheses inside a bullet sentence; full words, never abbreviations
+%     (seconds, Infrastructure, Generative AI); K and M for thousands and millions.
+%
+% ---------------------------------------------------------------------------------------
+% FACET: Building AI Agents
+%   Evidence: cv.md Building AI Agents bullet, "Agent loop", "Memory, his design".
+\resumeItem{\textbf{Building AI Agents:} Built the async agent loop with tool APIs and an MCP client and designed a three-tier memory that cut LLM token usage \textbf{67\%+}; the platform helped grow partners \textbf{120\%} (AWS, HPE, MSI, CTBC Bank, iGroup) and users from \textbf{3K} to \textbf{20K}}
+%   The partner list is the one place a parenthesis is still allowed; Henry has seen it
+%   and reordered it (2026-12-11).
+%
+% FACET: LLM Evaluation
+%   Evidence: cv.md "LLM Evaluation (user-stated 2026-12-11)".
+\resumeItem{\textbf{LLM Evaluation:} Scored every retrieval and answer for all customers in real time on \textbf{6} Ragas metrics such as faithfulness and context recall, wiring in a judge LLM and hard metrics, and led an intern-built DeepEval layer for agent scoring and LLM tracing}
+%
+% FACET: Roadmap & Leadership
+%   Evidence: cv.md Technical Roadmap & Leadership bullet. Label shortened 2026-12-11.
+\resumeItem{\textbf{Roadmap \& Leadership:} Led a \textbf{3--5} person Generative AI team and set the product roadmap for a 10-person startup, taking Agentic RAG, Artifact Generation, a Tagging \& Permission System, and Information Retrieval from feasibility evaluation to production}
+%
+% FACET: CI/CD & Testing
+%   Evidence: cv.md Testing Framework & CI/CD bullet, including database migrations in CD.
+%   The one wording for this work on every lane (Henry, 2026-12-11). Older modules call
+%   it "CI & Testing", "Testing & CI" or "Testing Framework": same facet, do not keep a
+%   second variant.
+\resumeItem{\textbf{CI/CD \& Testing:} Built a \textbf{GitHub Actions} CI pipeline with pytest unit and E2E coverage, reaching \textbf{67\%} code coverage from a \textbf{zero} baseline; reduced production hotfixes by \textbf{90\%} initially and \textbf{50\%} long term; managed database migrations in the CD pipeline}
+%
+% FACET: API Optimization
+%   Evidence: cv.md API Optimization bullet.
+\resumeItem{\textbf{API Optimization:} Optimized \textbf{140+} RESTful APIs through SQL query refactoring, connection pooling for Elasticsearch, Cohere and OpenAI, and Django caching; cut response time of 13 high-traffic APIs by \textbf{27.7\%} overall and eliminated N+1 queries}
+%
+% FACET: Elasticsearch Operations
+%   Evidence: cv.md Elasticsearch Operations bullet.
+\resumeItem{\textbf{Elasticsearch:} Owned index mappings, reindexes, version upgrades and hot/warm tiers; resized instances to cut cluster cost \textbf{35\%}}
+%
+% FACET: Incident Response
+%   Evidence: cv.md Incident Response bullet.
+\resumeItem{\textbf{Incident Response:} Traced a production retry storm to an external document-parsing provider and hotfixed it with exponential backoff and a second provider to share load; applied the same failover to move traffic off unavailable LLMs}
+%
+% FACET: Cloud Operations
+%   Evidence: cv.md AWS Operations bullet (user-stated 2026-12-09).
+\resumeItem{\textbf{AWS Operations:} Helped run the production stack of Docker services on ECS across \textbf{24} EC2 instances with PostgreSQL on RDS and Redis on ElastiCache: took part in release deployments, set up cost tracking and monitoring, and joined instance-sizing decisions}
+%
+% FACET: Client Solutions Engineering
+%   Evidence: cv.md Client Solutions Engineering bullet (user-stated 2026-09-19).
+\resumeItem{\textbf{Client Solutions:} Worked directly with \textbf{CTBC Bank}'s product owners and engineers to design the agentic workflow behind a customer-facing service agent, composing existing retrieval and customer-service APIs and building custom ones where needed; it shipped to production}
+%
+% FACET: Data Migration
+%   Evidence: cv.md Data Migration bullet. No number exists.
+\resumeItem{\textbf{Data Migration:} Migrated the full dataset for a new tagging system on a background EC2 worker, then cut over to the new server}
+%
+% (No Open Source facet: since 2026-12-11 every resume lists open-source work in its own
+%  OPEN SOURCE section, content/resume/open-source.tex, never inside this entry.)
+%
+% UNVERIFIED -- nothing below this line may reach a page
+%   - The other two of the six Ragas metrics.
+%   - Which role period the migration and Elasticsearch work fall in, and whether the
+%     cutover had downtime.
+%   - For cloud operations: who built the account, network and load balancer, which
+%     monitoring tool, any traffic or saving figure.
+%
+% INTERVIEW NOTES
+%   - Memory: the old design re-summarized every message each turn, so cost grew as
+%     1 + 2 + ... + N. The three tiers condense each message once, so cost is linear.
+%   - Tools are model-agnostic: function calling when the model has it, a ReAct agent
+%     when it does not; clients pass a JSON schema at runtime.
+%   - Partners: the four clients run on the platform; the cloud partner lists it on its
+%     marketplace.

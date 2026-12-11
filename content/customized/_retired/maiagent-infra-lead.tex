@@ -1,0 +1,36 @@
+% bank: maiagent-lead
+% RETIRED 2026-12-11 (Henry): snapshot for sent applications. New work uses content/resume/experience/maiagent-infra-lead (open-source work now has its own section).
+% MaiAgent -- Software Engineer, INFRA framing. Built from maiagent-backend-lead.tex.
+%
+% Same dates as the SWE module, and the same retitling caveat: the real title was
+% "Generative AI Team Lead" (see experience/maiagent-genai-lead.tex).
+% Changes versus maiagent-backend-lead.tex:
+%   * Bullet order (Henry, 2026-11-09: order by importance and layout): the strongest
+%     quantified results first, CI & Testing (67%, 90%) then Elasticsearch (35%), then Open
+%     Source right after it (it fixes the same system upstream), then Incident Response, which
+%     carries no number. The lines run 2, 1, 1, 2.
+%   * API Optimization is dropped for space; it stays on the SWE module.
+%   * Open Source is rewritten around the Elasticsearch vector-store PRs (Henry, 2026-11-09:
+%     "我確實寫了一些 infra"), checked against his llama_index clone: #17890 fixed adelete and
+%     added delete_nodes/adelete_nodes by node ID or metadata filter; #18454 added get_nodes,
+%     aget_nodes, clear and aclear. 14 PRs is cv.md's figure; 50K+ stars from GitHub (52,862 on 2026-11-09).
+%   * Data Migration was replaced by Open Source (Henry, 2026-11-09); it stays in cv.md.
+%   * New bullets from Henry's own account, 2026-11-09 (also recorded in cv.md): the retry-storm
+%     hotfix and LLM failover, and Elasticsearch operations. The only number is the 35% cut in the Elasticsearch cluster's cost
+%     against its previous setup (user-stated 2026-11-09).
+%   * The dependency tooling (requirements -> Poetry -> uv, pre-commit, PR templates) was intern
+%     work (Henry, 2026-11-09), so it lives in maiagent-infra-intern.tex.
+%   * CI & Testing is the SWE module's CI/CD & Testing bullet without its CD clause ("managed
+%     database migrations in the CD pipeline"): one point per bullet (Henry, 2026-11-09).
+% Title: "Software Engineer" rather than the SWE module's "Backend Engineer" (Henry, 2026-11-09):
+% the bullets are infrastructure work, not only backend, and it matches the Software Engineer
+% titles the INFRA lane applies to. Like "Backend Engineer", it is a functional retitle.
+  \resumeEntry
+    {Software Engineer}{Dec. 2024 -- Aug. 2025}
+    {\href{https://docs.maiagent.ai/maiagent-user-guide/maiagent-user-guide-en/}{\textcolor{RoyalBlue}{\textbf{MaiAgent Co., Ltd.}}} -- Award-Winning B2B Generative AI Startup}{Taipei, Taiwan}
+    \resumeItemListStart
+      \resumeItem{\textbf{CI \& Testing:} Built a \textbf{GitHub Actions} CI pipeline with pytest unit and E2E coverage, reaching \textbf{67\%} code coverage from a \textbf{zero} baseline; reduced production hotfixes by \textbf{90\%} initially and \textbf{50\%} long term}
+      \resumeItem{\textbf{Elasticsearch:} Owned index mappings, reindexes, version upgrades and hot/warm tiers; resized instances to cut cluster cost \textbf{35\%}}
+      \resumeItem{\textbf{Open Source:} Merged \textbf{14} PRs into \textbf{LlamaIndex}, \textbf{50K+ stars}, including an Elasticsearch async-delete fix and filtered node deletion}
+      \resumeItem{\textbf{Incident Response:} Traced a production retry storm to an external document-parsing provider and hotfixed it with exponential backoff and a second provider to share load; applied the same failover to move traffic off unavailable LLMs}
+    \resumeItemListEnd%

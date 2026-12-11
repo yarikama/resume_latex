@@ -163,6 +163,14 @@
 %   - The schema-level reflection variant (commit f8b220d) was built but never run.
 % -------------------------------------------------------------------------------------
 % INTERVIEW NOTES -- never on a page
+%   - Why the project (Henry's talk, yarikama.com/talk, 2026-10-14): agents call tools they
+%     did not write and trust the tool's own description of what to send it. It grew out of
+%     MaiAgent, where clients passed their own JSON schemas at runtime: a schema from outside
+%     is a way to inject instructions into an agent.
+%   - First principles (same source): data leaks only if the agent both calls the attacker's
+%     tool and fills private data into it; then, where does the leak show in the model? A
+%     linear split means one direction may be enough to steer along, and the steering run is
+%     the causal test.
 %   - Attack success and leakage are different failures: the wrapper barely changed
 %     whether the attacker's tool was called but cut what was filled into it, so attack
 %     success alone misjudges a defense.

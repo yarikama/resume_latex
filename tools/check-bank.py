@@ -17,6 +17,12 @@ directions:
                formed, every FACET names its evidence, and nothing below the
                UNVERIFIED line is a live \\resumeItem.
 
+  Experience   content/bank/experience/<id>.tex is the same kind of record for one
+               job. Every module with a live \\resumeEntry for that employer
+               carries the marker and agrees on dates; a module in the general
+               pool must also be `% synced:` (line 2) to the card's `revised`
+               date, so a lane that an edit skipped shows up here.
+
   Modules      Every file with a live \\resumeProjectEntry carries a marker that
                resolves to a bank file, and its dates and link agree with the
                card. A module that disagrees with its card is how one wrong
@@ -54,6 +60,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BANK = ROOT / "content" / "bank" / "projects"
+EXP_BANK = ROOT / "content" / "bank" / "experience"
 PRIVATE = ROOT / "content" / "bank" / "private"
 RETRACTED = PRIVATE / "retracted.txt"
 GENERIC_WORDS = PRIVATE / "not-companies.txt"
@@ -63,6 +70,15 @@ DRIVER_GLOBS = ("general_resume/*/*.tex", "applications/*/*.tex")
 CARD_KEYS = ("id", "title", "dates", "link", "team", "status", "tech",
              "signals", "summary", "verified")
 STATUSES = {"claimable", "interview-only", "retired"}
+# An experience card: one job. `spans` (optional) is a second date range a module may
+# carry, for an entry that merges two roles. `revised` is bumped whenever a fact,
+# constraint or canonical wording in the file changes; a general module is behind
+# the bank until its `% synced:` line (line 2) is at least that date.
+EXP_KEYS = ("id", "employer", "titles", "dates", "spans", "location", "link",
+            "status", "source", "verified", "revised")
+EXP_OPTIONAL = {"spans"}
+SYNCED_RE = re.compile(r"^% synced: (\d{4}-\d{2}-\d{2})\s*$")
+EXP_ENTRY_RE = re.compile(r"\\resumeEntry\b")
 STALE_DAYS = 180
 
 MONTH = r"(?:Jan\.|Feb\.|Mar\.|Apr\.|May|Jun\.|Jul\.|Aug\.|Sep\.|Oct\.|Nov\.|Dec\.)"
@@ -196,7 +212,7 @@ def company_names():
         if not parent.is_dir():
             continue
         for d in parent.iterdir():
-            if d.is_dir():
+            if d.is_dir() and not d.name.startswith("_"):
                 name = d.name.lower()
                 names.add(name)
                 first = name.split("-")[0]
@@ -206,7 +222,7 @@ def company_names():
     return sorted(n for n in names if n not in allowed)
 
 
-def parse_bank(path, companies, today):
+def parse_bank(path, companies, today, keys=CARD_KEYS, optional=frozenset()):
     """Return (card, issues) for one bank file."""
     lines = read_lines(path)
     card, issues = {}, []
@@ -225,7 +241,7 @@ def parse_bank(path, companies, today):
         m = KEY_RE.match(line)
         if m:
             key, val = m.group(1), m.group(2).strip()
-            if key not in CARD_KEYS:
+            if key not in keys:
                 issues.append(f"line {i + 1}: unknown card key '{key}'")
             elif key in card:
                 issues.append(f"line {i + 1}: card key '{key}' given twice")
@@ -241,8 +257,8 @@ def parse_bank(path, companies, today):
     if i == len(lines):
         issues.append("no '% ---' rule: the card never ends, so no facets follow it")
 
-    for key in CARD_KEYS:
-        if not card.get(key):
+    for key in keys:
+        if not card.get(key) and key not in optional:
             issues.append(f"card is missing '{key}'")
     if not ID_RE.match(path.stem):
         issues.append(f"filename '{path.name}' is not kebab-case")
@@ -257,6 +273,11 @@ def parse_bank(path, companies, today):
             issues.append(problem)
         for url in private:
             issues.append(f"links to a private repo, so a reader gets a 404: {url}")
+    for key in ("spans",):
+        if card.get(key) and not DATES_RE.match(norm_dates(card[key].split(" (")[0])):
+            issues.append(f"{key} '{card[key]}' does not start with a date range")
+    if card.get("revised") and not re.match(r"\d{4}-\d{2}-\d{2}$", card["revised"]):
+        issues.append("revised is not an ISO date (YYYY-MM-DD)")
     if card.get("team") and not TEAM_RE.match(card["team"]):
         issues.append(f"team '{card['team'][:40]}' does not start with 'solo' or 'N-person'")
     if card.get("status") and card["status"] not in STATUSES:
@@ -333,7 +354,7 @@ def parse_bank(path, companies, today):
     return card, issues
 
 
-def check_modules(cards):
+def check_modules(cards, exp_ids=frozenset()):
     """Return ({path: issues}, {bank id: module count})."""
     out, counts = {}, {}
     for root in MODULE_ROOTS:
@@ -346,7 +367,7 @@ def check_modules(cards):
             marker = MARKER_RE.match(lines[0]) if lines else None
             issues = []
             if not entries:
-                if marker:
+                if marker and marker.group(1) not in exp_ids:
                     issues.append("has a bank marker but no live \\resumeProjectEntry")
                     out[path] = issues
                 continue
@@ -387,6 +408,72 @@ def check_modules(cards):
                         issues.append(f"links to {h}, the card lists {', '.join(urls)}")
                     elif h in private:
                         issues.append(f"links to a private repo, a 404 for readers: {h}")
+            if issues:
+                out[path] = issues
+    return out, counts
+
+
+def check_experience(cards):
+    """Return ({path: issues}, {bank id: module count}) for experience modules.
+
+    Every module with a live \\resumeEntry for an employer the experience bank
+    knows carries a marker; its dates agree with the card. A module in the
+    general pool (content/resume/) must also use a title the card lists and be
+    synced to the card's `revised` date: that is the alarm for a lane that an
+    edit skipped. Customized and retired modules are snapshots of what was
+    sent, so they are only checked for marker and dates.
+    """
+    out, counts = {}, {}
+    general = ROOT / "content" / "resume"
+    for root in MODULE_ROOTS:
+        if not root.is_dir():
+            continue
+        for path in sorted(root.rglob("*.tex")):
+            lines = read_lines(path)
+            code = code_of(lines)
+            if ENTRY_RE.search(code):
+                continue
+            entries = list(EXP_ENTRY_RE.finditer(code))
+            if not entries:
+                continue
+            marker = MARKER_RE.match(lines[0]) if lines else None
+            issues = []
+            if not marker:
+                for bid, card in cards.items():
+                    emp = card.get("employer", "")
+                    if emp and ("textbf{" + emp + "}") in code:
+                        issues.append(f"no '% bank: <id>' marker on line 1, but the entry "
+                                      f"is for {emp}")
+                        break
+                if issues:
+                    out[path] = issues
+                continue
+            bid = marker.group(1)
+            card = cards.get(bid)
+            if card is None:
+                continue  # a project marker; check_modules owns it
+            counts[bid] = counts.get(bid, 0) + 1
+            title, end = braced(code, entries[0].end())
+            date, _ = braced(code, end)
+            allowed = {norm_dates(card.get("dates", ""))}
+            if card.get("spans"):
+                allowed.add(norm_dates(card["spans"].split(" (")[0]))
+            if date is not None and norm_dates(date) not in allowed:
+                issues.append(f"dates '{norm_dates(date)}' differ from the card's "
+                              f"'{card.get('dates')}'")
+            if general in path.parents:
+                titles = [t.strip() for t in card.get("titles", "").split(";")]
+                if title is not None and title.strip() not in titles:
+                    issues.append(f"title '{title.strip()}' is not one the card lists")
+                synced = SYNCED_RE.match(lines[1]) if len(lines) > 1 else None
+                revised = card.get("revised", "")
+                if not synced:
+                    issues.append(f"no '% synced: YYYY-MM-DD' on line 2; the bank was "
+                                  f"revised {revised}, so this module may be behind it")
+                elif revised and synced.group(1) < revised:
+                    issues.append(f"synced {synced.group(1)}, but the bank was revised "
+                                  f"{revised}: re-read the facets and constraints, update "
+                                  "the bullets, then bump the synced date")
             if issues:
                 out[path] = issues
     return out, counts
@@ -463,10 +550,26 @@ def main():
         card, issues = parse_bank(path, companies, today)
         cards[path.stem] = card
         bank_issues[path] = issues
-    module_issues, counts = check_modules(cards)
+    exp_cards = {}
+    if EXP_BANK.is_dir():
+        for path in sorted(EXP_BANK.glob("*.tex")):
+            # An experience file names its employer and clients, as the page does,
+            # so the company scan does not apply to it.
+            card, issues = parse_bank(path, [], today, EXP_KEYS, EXP_OPTIONAL)
+            exp_cards[path.stem] = card
+            bank_issues[path] = issues
+    module_issues, counts = check_modules(cards, frozenset(exp_cards))
+    exp_issues, exp_counts = check_experience(exp_cards)
 
     if args.list:
         print_catalog(cards, counts)
+        for bid in sorted(exp_cards):
+            c = exp_cards[bid]
+            print(f"{bid}  {c.get('dates', '?')}  {c.get('status', '?')}  (experience)")
+            for key in ("employer", "titles", "revised"):
+                print(f"    {key + ':':<9}{c.get(key, '')}")
+            print(f"    modules: {exp_counts.get(bid, 0)}")
+            print()
         return 0
 
     total = 0
@@ -488,6 +591,12 @@ def main():
 
     for path, issues in sorted(module_issues.items()):
         report(path, issues)
+    for path, issues in sorted(exp_issues.items()):
+        report(path, issues)
+    if exp_cards and not exp_issues and not args.quiet:
+        n = sum(exp_counts.values())
+        print(f"ok   {n} experience module{'s' if n != 1 else ''}, every one linked to "
+              "the bank and synced")
     if not module_issues and not args.quiet:
         n = sum(counts.values())
         print(f"ok   {n} project module{'s' if n != 1 else ''}, every one linked to the bank")

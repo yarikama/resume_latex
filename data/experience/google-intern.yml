@@ -1,0 +1,103 @@
+id: google-intern
+company: Google
+url: https://about.google/
+dates: Jun. 2026 – Aug. 2026
+location: Taipei, Taiwan
+titles:
+- Software Engineering Intern
+facets:
+  integration-test-infrastructure:
+    label: Integration Test Infrastructure
+    text: >-
+      Built hourly integration test infrastructure for user, device and home management, the **3**
+      core services of Google Home's test platform; **2** teams use it across **200+** device types,
+      and it caught a service-breaking failure **3 days** after launch
+    evidence: >-
+      cv.md "Usage and impact (user-stated 2026-12-10)": hourly runs, two teams, three core services,
+      failure caught on the third day after launch.
+  protobuf-driven-coverage:
+    label: Protobuf-Driven Coverage
+    text: >-
+      Replaced **5+ hours** of hand-written Java per test case with a single protobuf by reusing the
+      e2e test definitions, growing coverage from at most **15** hard-coded cases to **400+** suites
+      for first-party and third-party devices
+    evidence: >-
+      cv.md "Problem", "Insight", "Decision and trade-off", "Result", and the 5+ hours per test case
+      stated 2026-12-10.
+  agentic-failure-triage:
+    label: Agentic Failure Triage
+    text: >-
+      Built **2** **Gemini** agents with swappable models and eval gates on ticketing and test tools:
+      one triages test runs, saving **20+ minutes** per issue, then hands off to one that reproduces
+      failures on virtual devices, cutting reproduction time by **85%**
+    evidence: >-
+      cv.md "Two agents, not one", "What the triage agent connects", "How 20+ minutes was measured",
+      and the Local Device Reproduction bullet.
+  test-infrastructure:
+    label: Test Infrastructure
+    text: >-
+      Built **3** integration test infrastructures in **Java** and **Python** from a **zero** baseline,
+      onboarding **400+** test suites across **200+** smart home device types, with **90%+** unit
+      test coverage for the infrastructure itself
+    evidence: >-
+      cv.md first Google bullet: 3 infrastructures, zero baseline, Java and Python, 400+ suites, 200+
+      device types, 90%+ unit coverage of the infrastructure.
+    use_when: >-
+      the posting asks for Java or Python by name, unit testing, test coverage or building from scratch.
+      No general resume carries it (2026-12-11), so it is the only bullet with Python and the 90%+
+      coverage figure: swap it in for the Integration Test Infrastructure facet, never alongside it,
+      since both count the same 200+ device types.
+  automated-failure-triage:
+    label: Automated Failure Triage
+    text: >-
+      Built an LLM agent that triages scheduled integration test runs and posts root-cause summaries
+      directly onto issue tickets, replacing manual log inspection and cutting failure narrow-down
+      time by **20+ minutes** per issue
+    evidence: cv.md Agentic Failure Triage bullet and "How it triages".
+    use_when: No general resume carries it; pick it when the posting asks for this work.
+  local-reproduction:
+    label: Local Reproduction
+    text: >-
+      Built a second agent that takes a ticket from the triage agent and reproduces the device failure
+      locally against virtual devices instead of waiting on cloud runs, cutting manual reproduction
+      time by **85%**
+    evidence: cv.md Local Device Reproduction bullet and "Reproduction".
+    use_when: No general resume carries it; pick it when the posting asks for this work.
+  agent-evaluation:
+    label: Agent Evaluation
+    text: >-
+      Wrote an eval for the triage agent that checks whether it picked the right skill, linked the
+      error details and named a likely cause, and used it to gate model swaps
+    evidence: 'cv.md "Agent eval": three checks on the triage agent.'
+    use_when: No general resume carries it; pick it when the posting asks for this work.
+constraints:
+- >-
+  The three services have internal names that must never be printed in a resume, letter or form (Henry,
+  2026-12-10). Describe them by function: user, device and home management. The names are in the private
+  note only.
+- >-
+  The services belong to the test platform. The failure caught three days after launch took down an
+  internal testing service, not a production one, so keep "test platform" in that sentence and use
+  the approved neutral wording "caught a service-breaking failure".
+- >-
+  Verbs for the protobuf design: "wrote the design doc", "built", "replaced". Never "proposed", "came
+  up with" or "conceived". The reason is in the private note.
+- 5+ hours is per test case, not per device type.
+- >-
+  400+ suites on a page; the exact count is 402 and both are correct. 15 is "at most 15 hard-coded
+  cases" before the change.
+- >-
+  Triage and local reproduction are 2 separate agents, each with its own loop, with a handoff from
+  the first to the second. Never merge them into one agent, and never give a number of skills.
+- >-
+  20+ minutes is the median of manual timings sampled from coworkers. 85% is the cut in manual reproduction
+  time against that 20+ minute baseline. Add no other figure.
+- >-
+  Any Gemini model may be named. Models are swappable on a fixed base, and Henry built the evaluations
+  that gate them.
+- >-
+  "2 teams use it" already says it was adopted. Do not add "adopted by the team" to the same bullet.
+- >-
+  Style (Henry, 2026-12-10 and 2026-12-11): every bullet is at most two lines on the page; no parentheses
+  inside a bullet sentence; full words, never abbreviations (seconds, Infrastructure, Generative AI);
+  K and M for thousands and millions.

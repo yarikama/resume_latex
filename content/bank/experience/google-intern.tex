@@ -1,0 +1,92 @@
+% =====================================================================================
+% BANK -- complete record of one job. NEVER \input by a resume.
+% Experience modules pick from here and carry `% bank: <id>` on line 1.
+% The long provenance trail (who said what, when) stays in career-ops' cv.md.
+% Notes unsafe for a public repo: content/bank/private/<id>.md (gitignored).
+% =====================================================================================
+% id:       google-intern
+% employer: Google
+% titles:   Software Engineering Intern
+% dates:    Jun. 2026 -- Aug. 2026
+% location: Taipei, Taiwan
+% link:     https://about.google/ (public)
+% status:   claimable
+% source:   career-ops cv.md, Work Experience, Google (bullets plus "Context and decisions")
+% verified: 2026-12-11 against cv.md, including the facts Henry stated on 2026-12-10
+% revised:  2026-12-11
+%
+% CONSTRAINTS -- every module built from this file inherits them
+%   - The three services have internal names that must never be printed in a resume,
+%     letter or form (Henry, 2026-12-10). Describe them by function: user, device and
+%     home management. The names are in the private note only.
+%   - The services belong to the test platform. The failure caught three days after
+%     launch took down an internal testing service, not a production one, so keep
+%     "test platform" in that sentence and use the approved neutral wording "caught a
+%     service-breaking failure".
+%   - Verbs for the protobuf design: "wrote the design doc", "built", "replaced". Never
+%     "proposed", "came up with" or "conceived". The reason is in the private note.
+%   - 5+ hours is per test case, not per device type.
+%   - 400+ suites on a page; the exact count is 402 and both are correct. 15 is "at most
+%     15 hard-coded cases" before the change.
+%   - Triage and local reproduction are 2 separate agents, each with its own loop, with a
+%     handoff from the first to the second. Never merge them into one agent, and never
+%     give a number of skills.
+%   - 20+ minutes is the median of manual timings sampled from coworkers. 85% is the cut
+%     in manual reproduction time against that 20+ minute baseline. Add no other figure.
+%   - Any Gemini model may be named. Models are swappable on a fixed base, and Henry built
+%     the evaluations that gate them.
+%   - "2 teams use it" already says it was adopted. Do not add "adopted by the team" to
+%     the same bullet.
+%   - Style (Henry, 2026-12-10 and 2026-12-11): every bullet is at most two lines on the
+%     page; no parentheses inside a bullet sentence; full words, never abbreviations
+%     (seconds, Infrastructure, Generative AI); K and M for thousands and millions.
+%
+% ---------------------------------------------------------------------------------------
+% FACET: Integration Test Infrastructure (impact first)
+%   Evidence: cv.md "Usage and impact (user-stated 2026-12-10)": hourly runs, two teams,
+%   three core services, failure caught on the third day after launch.
+\resumeItem{\textbf{Integration Test Infrastructure:} Built hourly integration test infrastructure for user, device and home management, the \textbf{3} core services of Google Home's test platform; \textbf{2} teams use it across \textbf{200+} device types, and it caught a service-breaking failure \textbf{3 days} after launch}
+%
+% FACET: Protobuf-Driven Coverage
+%   Evidence: cv.md "Problem", "Insight", "Decision and trade-off", "Result", and the 5+
+%   hours per test case stated 2026-12-10.
+\resumeItem{\textbf{Protobuf-Driven Coverage:} Replaced \textbf{5+ hours} of hand-written Java per test case with a single protobuf by reusing the e2e test definitions, growing coverage from at most \textbf{15} hard-coded cases to \textbf{400+} suites for first-party and third-party devices}
+%
+% FACET: Agentic Failure Triage (both agents in one bullet)
+%   Evidence: cv.md "Two agents, not one", "What the triage agent connects", "How 20+
+%   minutes was measured", and the Local Device Reproduction bullet.
+\resumeItem{\textbf{Agentic Failure Triage:} Built \textbf{2} \textbf{Gemini} agents with swappable models and eval gates on ticketing and test tools: one triages test runs, saving \textbf{20+ minutes} per issue, then hands off to one that reproduces failures on virtual devices, cutting reproduction time by \textbf{85\%}}
+%
+% FACET: Test Infrastructure (build scale, for a backend or infrastructure framing)
+%   Evidence: cv.md first Google bullet: 3 infrastructures, zero baseline, Java and
+%   Python, 400+ suites, 200+ device types, 90%+ unit coverage of the infrastructure.
+%   Use when: the posting asks for Java or Python by name, unit testing, test coverage or
+%   building from scratch. No general resume carries it (2026-12-11), so it is the
+%   only bullet with Python and the 90%+ coverage figure: swap it in for the
+%   Integration Test Infrastructure facet, never alongside it, since both count the
+%   same 200+ device types.
+\resumeItem{\textbf{Test Infrastructure:} Built \textbf{3} integration test infrastructures in \textbf{Java} and \textbf{Python} from a \textbf{zero} baseline, onboarding \textbf{400+} test suites across \textbf{200+} smart home device types, with \textbf{90\%+} unit test coverage for the infrastructure itself}
+%
+% FACET: Failure Triage (triage agent alone)
+%   Evidence: cv.md Agentic Failure Triage bullet and "How it triages".
+\resumeItem{\textbf{Automated Failure Triage:} Built an LLM agent that triages scheduled integration test runs and posts root-cause summaries directly onto issue tickets, replacing manual log inspection and cutting failure narrow-down time by \textbf{20+ minutes} per issue}
+%
+% FACET: Local Reproduction (reproduction agent alone)
+%   Evidence: cv.md Local Device Reproduction bullet and "Reproduction".
+\resumeItem{\textbf{Local Reproduction:} Built a second agent that takes a ticket from the triage agent and reproduces the device failure locally against virtual devices instead of waiting on cloud runs, cutting manual reproduction time by \textbf{85\%}}
+%
+% FACET: Agent Evaluation
+%   Evidence: cv.md "Agent eval": three checks on the triage agent.
+\resumeItem{\textbf{Agent Evaluation:} Wrote an eval for the triage agent that checks whether it picked the right skill, linked the error details and named a likely cause, and used it to gate model swaps}
+%
+% UNVERIFIED -- nothing below this line may reach a page
+%   - Whether the three services also serve production. Until Henry says so, "test
+%     platform" stays.
+%   - The number of skills each agent has.
+%
+% INTERVIEW NOTES
+%   - Trade-off of the protobuf design: a few fine-grained tests need logic a protobuf
+%     cannot express, so the old device-specific architecture kept running alongside.
+%   - How triage decides: one device dropping alone is a device issue; every device
+%     dropping at once is a service issue.
+%   - Whether it is still in use after the internship: see the private note.

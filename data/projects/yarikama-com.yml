@@ -1,0 +1,67 @@
+id: yarikama-com
+dates: Jan. 2026 – Present
+framings:
+  llm-qa:
+    name: Self-Hosted LLM Q&A Platform (yarikama.com)
+    url: https://www.yarikama.com
+    tech: vLLM, Qwen3.5, MCP, FastAPI, Redis, Kubernetes, React
+  llm-qa-compact:
+    name: Self-Hosted LLM Q&A Platform (yarikama.com)
+    url: https://www.yarikama.com
+    tech: vLLM, Qwen3.5, FastAPI, Redis, Kubernetes, React
+  platform-swe:
+    name: Self-Hosted Platform on Kubernetes (yarikama.com)
+    url: https://www.yarikama.com
+    tech: k3s, Argo CD, GitHub Actions, Prometheus, Grafana, Loki
+  platform-infra:
+    name: Self-Hosted Platform on Kubernetes (yarikama.com)
+    url: https://www.yarikama.com
+    tech: k3s, Argo CD, Prometheus, vLLM
+facets:
+  cache-augmented-generation:
+    label: Cache-Augmented Generation
+    link: https://www.yarikama.com/notes/why-my-portfolio-chatbot-uses-cag-not-rag
+    text: >-
+      Answered visitor questions over every published page from one cached prompt prefix on vLLM instead
+      of RAG, cutting time to first token on an 8K-token prompt from **3.9 seconds** cold to **0.17
+      seconds**
+  eval-driven-model-selection:
+    label: Eval-Driven Model Selection
+    link: https://www.yarikama.com/notes/why-my-portfolio-chatbot-uses-cag-not-rag
+    text: >-
+      Built a **40-question** bilingual eval set (answerable, off-topic, injection) and compared 3
+      small LLMs; at model selection Qwen3.5-4B cited the right source **97%** of the time vs. **37%**
+      for the 2B
+  inference-under-8-gb:
+    label: Inference Under 8 GB
+    link: https://www.yarikama.com/notes/two-llms-on-one-8gb-laptop-gpu
+    text: >-
+      Co-served a 4-bit 4B chat model and a 0.8B autocomplete model on one laptop GPU with fixed KV-cache
+      budgets, picking a hybrid-attention model whose KV cache per token is **4.5×** smaller, which
+      let a **24K** context fit
+  gitops-ci-cd:
+    label: GitOps CI/CD
+    text: >-
+      Deployed a FastAPI/PostgreSQL/Redis backend to a self-managed k3s cluster: GitHub Actions runs
+      **457** tests and pushes the image, then Argo CD rolls it out in **~5 min** with zero downtime
+  observability:
+    label: Observability
+    text: >-
+      Ran Prometheus, Grafana, Loki, Tempo and Alertmanager in-cluster, tracing requests across SQL,
+      Redis and LLM calls with OpenTelemetry, with email alerts and a dead-man's-switch heartbeat
+  gitops-ci-cd-short:
+    label: GitOps CI/CD
+    text: >-
+      GitHub Actions runs **457** tests and pushes the image; Argo CD rolls it out to k3s in **~5
+      min** with zero downtime
+  observability-short:
+    label: Observability
+    text: >-
+      Traced SQL, Redis and LLM calls with OpenTelemetry, alongside Prometheus, Loki and **35** alert
+      rules as code
+  gpu-sharing:
+    label: GPU Sharing
+    text: >-
+      Co-served two vLLM models on one time-sliced 8 GB GPU with fixed KV-cache budgets, and gave
+      batch jobs a priority class that preempts both but never the database; a batch job got the GPU
+      within **3 seconds**

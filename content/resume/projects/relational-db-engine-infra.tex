@@ -11,6 +11,5 @@
     {\textbf{Relational Database Engine} $|$ \emph{C++, B+ Tree, Query Optimization, TPC-H}}{Aug. 2025 -- Dec. 2025}
     \resumeItemListStart
       \resumeItem{\textbf{Storage Engine:} Built a C++ storage layer: an \textbf{LRU} buffer manager with pinning, paged records, and a \textbf{B+ tree} index with range scans}
-      \resumeItem{\textbf{Query Processing:} Implemented hash aggregation, a \textbf{sort-merge join} over external merge sort, and a cost-based optimizer that compiles SQL into join plans by cardinality, under which the engine completed \textbf{TPC-H} at scale factor 1}
-      \resumeItem{\textbf{Query Execution:} Used \textbf{B+ tree} lookups for indexed equality predicates and folded selections into joins to skip temp tables}
+      \resumeItem{\textbf{Query Processing:} Implemented hash aggregation, a \textbf{sort-merge join} over external merge sort, and a cost-based optimizer that orders joins by cardinality; the engine completed \textbf{TPC-H} at scale factor 1}
     \resumeItemListEnd%

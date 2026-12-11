@@ -1,0 +1,31 @@
+driver: general_resume/INFRA/Henry_Hsu_INFRA_resume.tex
+experience:
+- job: google-intern
+  title: Software Engineering Intern
+  bullets:
+  - integration-test-infrastructure
+  - protobuf-driven-coverage
+  - agentic-failure-triage
+- job: maiagent-lead
+  title: Software Engineer
+  bullets:
+  - ci-cd-testing
+  - elasticsearch
+  - incident-response
+- job: maiagent-intern
+  title: Software Engineer Intern
+  bullets:
+  - data-pipeline
+  - dependency-tooling
+projects:
+- project: yarikama-com
+  framing: platform-infra
+  bullets:
+  - gitops-ci-cd-short
+  - observability-short
+  - gpu-sharing
+- project: relational-db-engine
+  framing: default
+  bullets:
+  - storage-engine
+  - query-processing

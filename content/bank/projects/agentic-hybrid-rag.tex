@@ -100,6 +100,15 @@
 %     no run records its input.
 % -------------------------------------------------------------------------------------
 % INTERVIEW NOTES -- never on a page
+%   - Why the project (Henry's talk, yarikama.com/talk, 2026-10-14): global questions such as
+%     "What are the main themes across these documents?" defeat plain vector RAG, because
+%     top-k returns the closest few passages and a global question needs the whole corpus.
+%     Microsoft GraphRAG can answer them, but its layer-by-layer map-reduce is costly and can
+%     still miss information. First principles: a global answer needs the breadth of the
+%     corpus, not every chunk, hence clustering and indexing only each cluster's pivotal
+%     chunks.
+%   - Graph or vector per question (same source): routing to one store is cheaper, but a
+%     wrong route skips the store holding the answer, so both run on every path.
 %   - Why global vs. local: community summaries answer "what are the themes" questions,
 %     entity search answers specific ones; the classifier scores each question's scope.
 %   - Why Milvus runs on every path: graph search finds the right neighbourhood, and the

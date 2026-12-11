@@ -24,8 +24,34 @@ RESUME_PDFS  := $(addsuffix Henry_Hsu_Resume.pdf,$(RESUME_DIRS))
 # document; a cover letter names the company in its first line, so attaching
 # the wrong one is unrecoverable. The generic name is only safe where the
 # content is generic.
-LETTER_TEX  := $(wildcard applications/*/cover_letter_*.tex) $(wildcard applications/*/*_supplement.tex)
-LETTER_PDFS := $(LETTER_TEX:.tex=.pdf)
+# A cover letter's PDF is named for the CANDIDATE, not the company, exactly as a
+# resume's is: the filename's job is to say whose application this is, and the
+# directory already says which application it is. Before this, every letter built
+# to cover_letter_<company>.pdf, so a recruiter downloading both attachments got
+# one file with Henry's name on it and one anonymous file.
+#
+# The .tex keeps the company in its name, which is where the company belongs: it
+# is what the glob below matches, what tells ten editor tabs apart, and what
+# guards against opening the wrong source.
+#
+# A directory holding TWO cover letters cannot give both the same PDF name, so
+# those directories keep the old per-file naming rather than silently
+# overwriting one letter with another. applications/fervo/ is the only one
+# today, and it is really two applications sharing a directory against the
+# convention recorded in CLAUDE.md ("one directory per APPLICATION"); splitting
+# it the way bytedance-agenteval / bytedance-agentsec are split would let it use
+# the clean name too.
+COVER_TEX       := $(wildcard applications/*/cover_letter_*.tex)
+SUPPLEMENT_TEX  := $(wildcard applications/*/*_supplement.tex)
+LETTER_TEX      := $(COVER_TEX) $(SUPPLEMENT_TEX)
+
+COVER_DIRS      := $(sort $(dir $(COVER_TEX)))
+COVER_DIRS_ONE  := $(foreach d,$(COVER_DIRS),$(if $(filter 1,$(words $(filter $(d)%,$(COVER_TEX)))),$(d)))
+COVER_DIRS_MANY := $(filter-out $(COVER_DIRS_ONE),$(COVER_DIRS))
+
+COVER_PDFS_CLEAN := $(addsuffix Henry_Hsu_Cover_Letter.pdf,$(COVER_DIRS_ONE))
+COVER_PDFS_LEGACY := $(patsubst %.tex,%.pdf,$(foreach d,$(COVER_DIRS_MANY),$(filter $(d)%,$(COVER_TEX))))
+LETTER_PDFS := $(COVER_PDFS_CLEAN) $(COVER_PDFS_LEGACY) $(SUPPLEMENT_TEX:.tex=.pdf)
 
 # XeLaTeX is required -- the preamble uses fontspec. A pdfLaTeX build silently
 # produces a different, wrong PDF.
@@ -73,7 +99,16 @@ $(1)Henry_Hsu_Resume.pdf: $(wildcard $(1)Henry_Hsu_*.tex)
 endef
 $(foreach d,$(RESUME_DIRS),$(eval $(call RESUME_RULE,$(d))))
 
-$(LETTER_PDFS): %.pdf: %.tex
+# One rule per single-letter directory, mirroring RESUME_RULE above.
+define COVER_RULE
+$(1)Henry_Hsu_Cover_Letter.pdf: $(filter $(1)%,$(COVER_TEX))
+	@$$(LATEXMK) -outdir=$(1) -jobname=Henry_Hsu_Cover_Letter $$<
+endef
+$(foreach d,$(COVER_DIRS_ONE),$(eval $(call COVER_RULE,$(d))))
+
+# Supplements, and cover letters in a directory that holds more than one, keep
+# their own basenames.
+$(COVER_PDFS_LEGACY) $(SUPPLEMENT_TEX:.tex=.pdf): %.pdf: %.tex
 	@$(LATEXMK) -outdir=$(dir $@) $<
 
 letters: $(LETTER_PDFS)

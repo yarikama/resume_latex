@@ -1,0 +1,29 @@
+driver: general_resume/SWE/Henry_Hsu_SWE_resume.tex
+experience:
+- job: google-intern
+  title: Software Engineering Intern
+  bullets:
+  - integration-test-infrastructure
+  - protobuf-driven-coverage
+  - agentic-failure-triage
+- job: maiagent-lead
+  title: Backend Engineer
+  bullets:
+  - api-optimization
+  - ci-cd-testing
+- job: maiagent-intern
+  title: Backend Engineer Intern
+  bullets:
+  - data-pipeline
+  - real-time-communication
+projects:
+- project: relational-db-engine
+  framing: default
+  bullets:
+  - storage-engine
+  - query-processing
+- project: yarikama-com
+  framing: platform-swe
+  bullets:
+  - gitops-ci-cd
+  - observability

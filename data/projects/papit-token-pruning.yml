@@ -1,0 +1,19 @@
+id: papit-token-pruning
+dates: Feb. 2026 – May 2026
+framings:
+  compact:
+    name: Prompt-Aware Image Token Pruning for Multimodal Inference
+    url: https://github.com/yarikama/PAPIT
+    tech: PyTorch, LLaVA, CLIP ViT, Knowledge Distillation
+facets:
+  attention-distillation:
+    label: Attention Distillation
+    text: >-
+      Taught a **1.3M-parameter** scorer to imitate where LLaVA-1.5-7B actually looks, dropping the
+      patches it ignores before the projector: **10×** less attention compute for the frozen LLM,
+      and **150×** cheaper than a CLIP-GradCAM pass
+  textvqa-accuracy:
+    label: TextVQA Accuracy
+    text: >-
+      At a quarter of the image tokens, nearly matched the full model on TextVQA, **12.3** points
+      above random pruning

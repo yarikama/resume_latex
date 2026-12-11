@@ -1,0 +1,18 @@
+id: relational-db-engine
+dates: Aug. 2025 – Dec. 2025
+framings:
+  default:
+    name: Relational Database Engine
+    url: null
+    tech: C++, B+ Tree, Query Optimization, TPC-H
+facets:
+  storage-engine:
+    label: Storage Engine
+    text: >-
+      Built a C++ storage layer: an **LRU** buffer manager with pinning, paged records, and a **B+
+      tree** index with range scans
+  query-processing:
+    label: Query Processing
+    text: >-
+      Implemented hash aggregation, a **sort-merge join** over external merge sort, and a cost-based
+      optimizer that orders joins by cardinality; the engine completed **TPC-H** at scale factor 1

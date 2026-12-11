@@ -1,0 +1,117 @@
+id: maiagent-lead
+company: MaiAgent Co., Ltd.
+url: https://docs.maiagent.ai/maiagent-user-guide/maiagent-user-guide-en/
+tagline: Award-Winning B2B Generative AI Startup
+dates: Dec. 2024 – Aug. 2025
+location: Taipei, Taiwan
+titles:
+- Generative AI Team Lead
+- Backend Engineer
+- Software Engineer
+facets:
+  building-ai-agents:
+    label: Building AI Agents
+    text: >-
+      Built the async agent loop with tool APIs and an MCP client and designed a three-tier memory
+      that cut LLM token usage **67%+**; the platform helped grow partners **120%** (AWS, HPE, MSI,
+      CTBC Bank, iGroup) and users from **3K** to **20K**
+    evidence: cv.md Building AI Agents bullet, "Agent loop", "Memory, his design".
+  llm-evaluation:
+    label: LLM Evaluation
+    text: >-
+      Scored every retrieval and answer for all customers in real time on **6** Ragas metrics such
+      as faithfulness and context recall, wiring in a judge LLM and hard metrics, and led an intern-built
+      DeepEval layer for agent scoring and LLM tracing
+    evidence: cv.md "LLM Evaluation (user-stated 2026-12-11)".
+  roadmap-leadership:
+    label: Roadmap & Leadership
+    text: >-
+      Led a **3–5** person Generative AI team and set the product roadmap for a 10-person startup,
+      taking Agentic RAG, Artifact Generation, a Tagging & Permission System, and Information Retrieval
+      from feasibility evaluation to production
+    evidence: cv.md Technical Roadmap & Leadership bullet. Label shortened 2026-12-11.
+  api-optimization:
+    label: API Optimization
+    text: >-
+      Optimized **140+** RESTful APIs through SQL query refactoring, connection pooling for Elasticsearch,
+      Cohere and OpenAI, and Django caching; cut response time of 13 high-traffic APIs by **27.7%**
+      overall and eliminated N+1 queries
+    evidence: cv.md API Optimization bullet.
+  ci-cd-testing:
+    label: CI/CD & Testing
+    text: >-
+      Built a **GitHub Actions** CI pipeline with pytest unit and E2E coverage, reaching **67%** code
+      coverage from a **zero** baseline; reduced production hotfixes by **90%** initially and **50%**
+      long term; managed database migrations in the CD pipeline
+    evidence: >-
+      cv.md Testing Framework & CI/CD bullet, including database migrations in CD. The one wording
+      for this work on every lane (Henry, 2026-12-11). Older modules call it "CI & Testing", "Testing
+      & CI" or "Testing Framework": same facet, do not keep a second variant.
+  elasticsearch:
+    label: Elasticsearch
+    text: >-
+      Owned index mappings, reindexes, version upgrades and hot/warm tiers; resized instances to cut
+      cluster cost **35%**
+    evidence: cv.md Elasticsearch Operations bullet.
+  incident-response:
+    label: Incident Response
+    text: >-
+      Traced a production retry storm to an external document-parsing provider and hotfixed it with
+      exponential backoff and a second provider to share load; applied the same failover to move traffic
+      off unavailable LLMs
+    evidence: cv.md Incident Response bullet.
+  aws-operations:
+    label: AWS Operations
+    text: >-
+      Helped run the production stack of Docker services on ECS across **24** EC2 instances with PostgreSQL
+      on RDS and Redis on ElastiCache: took part in release deployments, set up cost tracking and
+      monitoring, and joined instance-sizing decisions
+    evidence: cv.md AWS Operations bullet (user-stated 2026-12-09).
+    use_when: No general resume carries it; pick it when the posting asks for this work.
+  client-solutions:
+    label: Client Solutions
+    text: >-
+      Worked directly with **CTBC Bank**'s product owners and engineers to design the agentic workflow
+      behind a customer-facing service agent, composing existing retrieval and customer-service APIs
+      and building custom ones where needed; it shipped to production
+    evidence: cv.md Client Solutions Engineering bullet (user-stated 2026-09-19).
+    use_when: No general resume carries it; pick it when the posting asks for this work.
+  data-migration:
+    label: Data Migration
+    text: >-
+      Migrated the full dataset for a new tagging system on a background EC2 worker, then cut over
+      to the new server
+    evidence: cv.md Data Migration bullet. No number exists.
+    use_when: No general resume carries it; pick it when the posting asks for this work.
+constraints:
+- >-
+  Partners: four are clients on the platform; the fifth is a channel partner, with the platform listed
+  on its cloud marketplace (Henry, 2026-12-11). Never call that one a client or say it uses the product.
+  On a page the list runs in order of name recognition, cloud partner first.
+- >-
+  Henry built the async agent loop himself and designed the three-tier memory. The 67% token saving
+  is a rough figure from that memory design.
+- >-
+  LLM evaluation: Henry wired the judge LLM and the hard metrics into the real-time Ragas scoring.
+  For the DeepEval layer the verb is "led"; never "built" or "wrote" (reason in the private note).
+  6 metrics, all customers; four of the six are known (faithfulness, answer relevancy, context precision,
+  context recall). Attach no customer count to this work.
+- >-
+  The LlamaIndex pull requests were done on Henry's own time. Never write "at" or "while at" the company
+  for them. Every resume has an Open Source section, and they go there.
+- Team size is 3 to 5 people in a 10-person startup.
+- >-
+  Cloud operations: the verbs are "helped run", "took part" and "joined decisions"; never "owned",
+  "architected", "led" or "managed" (reason in the private note).
+- >-
+  Elasticsearch: 35% is the cluster's own operating cost against its previous setup, the only number
+  for that work.
+- >-
+  Client solutions for the bank: no usage or scale figure exists, and the bank's internal system name
+  is never printed.
+- >-
+  The 90% and 50% hotfix figures: 90% at first, 50% long term. Coverage went from zero to 67%.
+- >-
+  Style (Henry, 2026-12-10 and 2026-12-11): every bullet is at most two lines on the page; no parentheses
+  inside a bullet sentence; full words, never abbreviations (seconds, Infrastructure, Generative AI);
+  K and M for thousands and millions.

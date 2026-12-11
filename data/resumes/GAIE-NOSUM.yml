@@ -1,0 +1,30 @@
+driver: general_resume/GAIE-NOSUM/Henry_Hsu_GAIE_nosummary_resume.tex
+experience:
+- job: google-intern
+  title: Software Engineering Intern
+  bullets:
+  - integration-test-infrastructure
+  - protobuf-driven-coverage
+  - agentic-failure-triage
+- job: maiagent-lead
+  title: Generative AI Team Lead
+  bullets:
+  - building-ai-agents
+  - llm-evaluation
+  - roadmap-leadership
+- job: maiagent-intern
+  title: Generative AI Intern
+  bullets:
+  - pipeline-scaling
+  - reranker-integration
+projects:
+- project: yarikama-com
+  framing: llm-qa-compact
+  bullets:
+  - cache-augmented-generation
+  - eval-driven-model-selection
+- project: papit-token-pruning
+  framing: compact
+  bullets:
+  - attention-distillation
+  - textvqa-accuracy

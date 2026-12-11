@@ -31,6 +31,9 @@ __pycache__/
 # really be withdrawn. The resumes are fine to publish: they name no employer.
 applications/*/cover_letter_*
 applications/*/*_supplement.*
+# Letters now build to the candidate's name, like the resumes; the line above
+# only matches the old per-company name.
+applications/*/Henry_Hsu_Cover_Letter.pdf
 
 # The resume PDF exactly as it was sent, kept before a later correction rebuilds
 # it, plus an errata note for interview prep. Both name the company by path.
