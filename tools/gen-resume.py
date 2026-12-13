@@ -36,7 +36,9 @@ Usage (from the repo root):
 
 Lint (a warning, never a gate): a bullet over two lines, more than one page,
 parentheses in a bullet unless the facet says `allow: [parentheses]`, an
-abbreviation (incl., e.g., etc.) or a bare "s" for seconds, a title the job does
+abbreviation (incl., e.g., etc.) or a bare "s" for seconds, mixed symbols or
+spellings on one page (3.5x beside 4.5×, e2e beside E2E, a dash beside a hyphen
+as the separator, "~5 min"), a title the job does
 not list.
 """
 import argparse
@@ -138,6 +140,41 @@ def pick(bullets, source, what, warns):
     return out
 
 
+STYLE_RULES = [
+    (re.compile(r"\d(?:\.\d+)?x\b"), "letter x as a multiplier, write ×"),
+    (re.compile(r"~\s?\d"), "tilde before a number, write 'about'"),
+    (re.compile(r"\b\d+(?:\.\d+)? ?(?:mins?|secs?|hrs?|ms(?=\W) *avg)\b"), "shortened time unit, write the word"),
+    (re.compile(r"(?<!\d{4})(?<!Present) (?:–|—|--) (?!\w{3}\.? \d{4}|Present)"), "dash as a separator, write ' - '"),
+]
+TOKEN_RE = re.compile(r"[A-Za-z][A-Za-z0-9]*(?:/[A-Za-z][A-Za-z0-9]*)*")
+
+
+def style_lint(tex):
+    """Symbol and spelling consistency over the whole page: one resume, one convention."""
+    lines = [l for l in tex.split("\n") if not l.lstrip().startswith("%")]
+    text = "\n".join(lines).replace("$\\times$", "×").replace("\\textasciitilde", "~")
+    text = re.sub(r"\\href\{[^}]*\}", "", text)
+    text = re.sub(r"\\section\{[^}]*\}", "", text)  # headings are set in capitals
+    text = re.sub(r"\\[A-Za-z]+\*?(?:\[[^\]]*\])?", " ", text)
+    text = re.sub(r"[{}]", " ", text).replace("\\&", "&").replace("\\%", "%")
+    out = []
+    for rx, why in STYLE_RULES:
+        hits = sorted({m.group(0).strip() for m in rx.finditer(text)})
+        if hits:
+            out.append(f"style: {why} ({', '.join(hits[:4])})")
+    forms = {}
+    for tok in TOKEN_RE.findall(text):
+        forms.setdefault(tok.lower(), set()).add(tok)
+    for key, seen in sorted(forms.items()):
+        if len(seen) < 2:
+            continue
+        mixed = "/" in key or any(c.isdigit() for c in key)
+        shout = any(t.isupper() for t in seen) and any(t.islower() for t in seen) and len(key) > 1
+        if mixed or shout:
+            out.append("style: one term, two spellings (" + ", ".join(sorted(seen)) + ")")
+    return out
+
+
 def linked(name, url):
     name = "\\textbf{" + md2tex(name) + "}"
     return "\\href{" + url + "}{\\textcolor{RoyalBlue}{" + name + "}}" if url else name
@@ -149,7 +186,7 @@ def experience_tex(entry, data, warns):
         warns.append(f"{entry['job']}: title '{entry['title']}' is not one the job lists")
     company = linked(job["company"], job.get("url"))
     if job.get("tagline"):
-        company += " -- " + md2tex(job["tagline"])
+        company += " - " + md2tex(job["tagline"])
     return "\n".join(
         ["  \\resumeEntry",
          "    {" + entry["title"] + "}{" + md2tex(job["dates"]) + "}",
@@ -259,6 +296,7 @@ def generate(arg, build, compare, quiet=False):
         sys.exit(f"error: {path} has no `output`")
     tex_path = ROOT / spec["output"]
     tex, warns = render(spec, path.relative_to(ROOT).as_posix())
+    warns.extend(style_lint(tex))
     tex_path.parent.mkdir(parents=True, exist_ok=True)
     if not tex_path.is_file() or tex_path.read_text(encoding="utf-8") != tex:
         tex_path.write_text(tex, encoding="utf-8")

@@ -139,7 +139,7 @@ facets:
     label: GitOps CI/CD
     text: >-
       Deployed a FastAPI/PostgreSQL/Redis backend to a self-managed k3s cluster: GitHub Actions runs
-      **457** tests and pushes the image, then Argo CD rolls it out in **~5 min** with zero downtime
+      **457** tests and pushes the image, then Argo CD rolls it out in about **5 minutes** with zero downtime
     evidence: >-
       personal-website-back-end .github/workflows/ci.yaml:40-90 (pytest on Python 3.10-3.12 with postgres:17
       and redis service containers), :92-130 (image to GHCR), :132-179 (deploy job commits the image
@@ -936,8 +936,7 @@ facets:
   gitops-ci-cd-short:
     label: GitOps CI/CD
     text: >-
-      GitHub Actions runs **457** tests and pushes the image; Argo CD rolls it out to k3s in **~5
-      min** with zero downtime
+      GitHub Actions runs **457** tests and pushes the image; Argo CD rolls it out to k3s in about **5 minutes** with zero downtime
     variant_of: gitops-ci-cd
   observability-short:
     label: Observability

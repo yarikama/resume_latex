@@ -19,7 +19,7 @@ facets:
     label: Protobuf-Driven Coverage
     text: >-
       Replaced **5+ hours** of hand-written Java per test case with a single protobuf by reusing the
-      e2e test definitions, growing coverage from at most **15** hard-coded cases to **400+** suites
+      E2E test definitions, growing coverage from at most **15** hard-coded cases to **400+** suites
       for first-party and third-party devices
     evidence: >-
       cv.md "Problem", "Insight", "Decision and trade-off", "Result", and the 5+ hours per test case

@@ -1,7 +1,6 @@
 id: maiagent-intern
 company: MaiAgent Co., Ltd.
 url: https://docs.maiagent.ai/maiagent-user-guide/maiagent-user-guide-en/
-tagline: Award-Winning B2B Generative AI Startup
 dates: Sep. 2024 – Dec. 2024
 location: Taipei, Taiwan
 titles:
@@ -13,7 +12,7 @@ facets:
     label: Pipeline Scaling
     text: >-
       Refactored the knowledge-base indexing pipeline onto an async framework that keeps the relational
-      and vector databases in sync, parsing **3.5x** faster, **doubling** indexing performance and
+      and vector databases in sync, parsing **3.5×** faster, **doubling** indexing performance and
       scaling from **3M** to **20M+** text chunks
     evidence: cv.md Pipeline Scaling bullet. One-sentence wording approved 2026-12-11.
   reranker-integration:
@@ -25,13 +24,13 @@ facets:
   data-pipeline:
     label: Data Pipeline
     text: >-
-      Built an async indexing pipeline on **asyncio** and **Celery** that parsed **3.5x faster** and
+      Built an async indexing pipeline on **asyncio** and **Celery** that parsed **3.5× faster** and
       scaled **3M to 20M+** text chunks
     evidence: 'cv.md Data Pipeline & Scaling bullet: asyncio, Celery.'
   real-time-communication:
     label: Real-Time Communication
     text: >-
-      Implemented a **WebSocket** notification system with **Redis** pub/sub for file parsing status;
+      Implemented a **WebSocket** notification system with **Redis** Pub/Sub for file parsing status;
       built event-driven architecture for agent state transitions, pushing render triggers to the
       frontend for live UI updates
     evidence: cv.md Real-Time Communication bullet.

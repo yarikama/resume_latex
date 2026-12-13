@@ -21,10 +21,10 @@
 \section{EDUCATION}
 \resumeEntryListStart
   \resumeEducation
-    {Rice University - Top 20 U.S. University}{Aug. 2025 -- Dec. 2026}
+    {Rice University}{Aug. 2025 -- Dec. 2026}
     {M.C.S., Computer Science (GPA: 4.00/4.00)}{Houston, TX}
   \resumeEducation[Minor: Computer Science (Domain GPA: 4.13/4.30)]
-    {National Yang Ming Chiao Tung University (NYCU) - Top 3 Taiwan University}{Sep. 2020 -- Jun. 2024}
+    {National Yang Ming Chiao Tung University - Top 3 Taiwan University}{Sep. 2020 -- Jun. 2024}
     {B.S., Industrial Engineering and Management (GPA: 4.07/4.30, Two-Time Dean's List)}{Hsinchu, Taiwan}
 \resumeEntryListEnd
 
@@ -36,12 +36,12 @@
     {\href{https://about.google/}{\textcolor{RoyalBlue}{\textbf{Google}}}}{Taipei, Taiwan}
     \resumeItemListStart
       \resumeItem{\textbf{Integration Test Infrastructure:} Built hourly integration test infrastructure for user, device and home management, the \textbf{3} core services of Google Home's test platform; \textbf{2} teams use it across \textbf{200+} device types, and it caught a service-breaking failure \textbf{3 days} after launch}
-      \resumeItem{\textbf{Protobuf-Driven Coverage:} Replaced \textbf{5+ hours} of hand-written Java per test case with a single protobuf by reusing the e2e test definitions, growing coverage from at most \textbf{15} hard-coded cases to \textbf{400+} suites for first-party and third-party devices}
+      \resumeItem{\textbf{Protobuf-Driven Coverage:} Replaced \textbf{5+ hours} of hand-written Java per test case with a single protobuf by reusing the E2E test definitions, growing coverage from at most \textbf{15} hard-coded cases to \textbf{400+} suites for first-party and third-party devices}
       \resumeItem{\textbf{Agentic Failure Triage:} Built \textbf{2} \textbf{Gemini} agents with swappable models and eval gates on ticketing and test tools: one triages test runs, saving \textbf{20+ minutes} per issue, then hands off to one that reproduces failures on virtual devices, cutting reproduction time by \textbf{85\%}}
     \resumeItemListEnd
   \resumeEntry
     {Software Engineer}{Dec. 2024 -- Aug. 2025}
-    {\href{https://docs.maiagent.ai/maiagent-user-guide/maiagent-user-guide-en/}{\textcolor{RoyalBlue}{\textbf{MaiAgent Co., Ltd.}}} -- Award-Winning B2B Generative AI Startup}{Taipei, Taiwan}
+    {\href{https://docs.maiagent.ai/maiagent-user-guide/maiagent-user-guide-en/}{\textcolor{RoyalBlue}{\textbf{MaiAgent Co., Ltd.}}} - Award-Winning B2B Generative AI Startup}{Taipei, Taiwan}
     \resumeItemListStart
       \resumeItem{\textbf{CI/CD \& Testing:} Built a \textbf{GitHub Actions} CI pipeline with pytest unit and E2E coverage, reaching \textbf{67\%} code coverage from a \textbf{zero} baseline; reduced production hotfixes by \textbf{90\%} initially and \textbf{50\%} long term; managed database migrations in the CD pipeline}
       \resumeItem{\textbf{Elasticsearch:} Owned index mappings, reindexes, version upgrades and hot/warm tiers; resized instances to cut cluster cost \textbf{35\%}}
@@ -49,9 +49,9 @@
     \resumeItemListEnd
   \resumeEntry
     {Software Engineer Intern}{Sep. 2024 -- Dec. 2024}
-    {\href{https://docs.maiagent.ai/maiagent-user-guide/maiagent-user-guide-en/}{\textcolor{RoyalBlue}{\textbf{MaiAgent Co., Ltd.}}} -- Award-Winning B2B Generative AI Startup}{Taipei, Taiwan}
+    {\href{https://docs.maiagent.ai/maiagent-user-guide/maiagent-user-guide-en/}{\textcolor{RoyalBlue}{\textbf{MaiAgent Co., Ltd.}}}}{Taipei, Taiwan}
     \resumeItemListStart
-      \resumeItem{\textbf{Data Pipeline:} Built an async indexing pipeline on \textbf{asyncio} and \textbf{Celery} that parsed \textbf{3.5x faster} and scaled \textbf{3M to 20M+} text chunks}
+      \resumeItem{\textbf{Data Pipeline:} Built an async indexing pipeline on \textbf{asyncio} and \textbf{Celery} that parsed \textbf{3.5$\times$ faster} and scaled \textbf{3M to 20M+} text chunks}
       \resumeItem{\textbf{Dependency Tooling:} Replaced hand-written requirements with Poetry, then \textbf{uv}, ending dependency hell; added pre-commit hooks}
     \resumeItemListEnd
 \resumeEntryListEnd
@@ -69,7 +69,7 @@
   \resumeProjectEntry
     {\textbf{\textcolor{RoyalBlue}{\href{https://www.yarikama.com}{Self-Hosted Platform on Kubernetes (yarikama.com)}}} $|$ \emph{k3s, Argo CD, Prometheus, vLLM}}{Jan. 2026 -- Present}
     \resumeItemListStart
-      \resumeItem{\textbf{GitOps CI/CD:} GitHub Actions runs \textbf{457} tests and pushes the image; Argo CD rolls it out to k3s in \textbf{\textasciitilde5 min} with zero downtime}
+      \resumeItem{\textbf{GitOps CI/CD:} GitHub Actions runs \textbf{457} tests and pushes the image; Argo CD rolls it out to k3s in about \textbf{5 minutes} with zero downtime}
       \resumeItem{\textbf{Observability:} Traced SQL, Redis and LLM calls with OpenTelemetry, alongside Prometheus, Loki and \textbf{35} alert rules as code}
       \resumeItem{\textbf{GPU Sharing:} Co-served two vLLM models on one time-sliced 8 GB GPU with fixed KV-cache budgets, and gave batch jobs a priority class that preempts both but never the database; a batch job got the GPU within \textbf{3 seconds}}
     \resumeItemListEnd

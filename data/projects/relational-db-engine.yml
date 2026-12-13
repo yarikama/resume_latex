@@ -189,7 +189,7 @@ facets:
   tpc-h:
     label: TPC-H
     text: >-
-      Completed the **12-query TPC-H** suite at scale factor 1, **~1.1 GB**, through the execution
+      Completed the **12-query TPC-H** suite at scale factor 1, about **1.1 GB**, through the execution
       layer, picking a scan join or a sort-merge join for each join by whether the smaller input fits
       in half the buffer pool
     evidence: >-
