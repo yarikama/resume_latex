@@ -84,6 +84,19 @@ export SOURCE_DATE_EPOCH
 export FORCE_SOURCE_DATE = 1
 
 LATEXMK := latexmk -xelatex -interaction=nonstopmode -auxdir=build
+
+# Every document gets its own aux directory, build/<its directory with / as _>,
+# the same name tools/gen-resume.py --build uses. All the resumes share one
+# jobname, so with a single shared directory each build overwrote the last one's
+# .aux and .fdb_latexmk: nothing could run in parallel, and latexmk recompiled
+# every resume on every run because the dependency record it found belonged to
+# another document. A later -auxdir on the command line replaces the one above.
+auxdir = -auxdir=build/$(subst /,_,$(patsubst %/,%,$(1)))
+
+# Documents are independent, so build them side by side. JOBS=1 gives the old
+# one-at-a-time build, whose output is easier to read when one of them fails.
+JOBS ?= $(shell sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 4)
+MAKEFLAGS += -j$(JOBS)
 ORPHANS := python3 tools/check-orphans.py
 ATS     := python3 tools/check-ats.py
 BANK    := tools/check-bank.py
@@ -106,21 +119,21 @@ all: check letters cover
 # fix had already landed in content/shared/header.tex.
 define RESUME_RULE
 $(1)Henry_Hsu_Resume.pdf: $(wildcard $(1)Henry_Hsu_*.tex)
-	@$$(LATEXMK) -outdir=$(1) -jobname=Henry_Hsu_Resume $$<
+	@$$(LATEXMK) $(call auxdir,$(1)) -outdir=$(1) -jobname=Henry_Hsu_Resume $$<
 endef
 $(foreach d,$(RESUME_DIRS),$(eval $(call RESUME_RULE,$(d))))
 
 # One rule per single-letter directory, mirroring RESUME_RULE above.
 define COVER_RULE
 $(1)Henry_Hsu_Cover_Letter.pdf: $(filter $(1)%,$(COVER_TEX))
-	@$$(LATEXMK) -outdir=$(1) -jobname=Henry_Hsu_Cover_Letter $$<
+	@$$(LATEXMK) $(call auxdir,$(1)) -outdir=$(1) -jobname=Henry_Hsu_Cover_Letter $$<
 endef
 $(foreach d,$(COVER_DIRS_ONE),$(eval $(call COVER_RULE,$(d))))
 
 # Supplements, and cover letters in a directory that holds more than one, keep
 # their own basenames.
 $(COVER_PDFS_LEGACY) $(SUPPLEMENT_TEX:.tex=.pdf): %.pdf: %.tex
-	@$(LATEXMK) -outdir=$(dir $@) $<
+	@$(LATEXMK) $(call auxdir,$(dir $@)) -outdir=$(dir $@) $<
 
 letters: $(LETTER_PDFS)
 
