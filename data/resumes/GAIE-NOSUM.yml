@@ -5,9 +5,10 @@ summary: null
 projects:
 - project: yarikama-com
   framing: llm-qa
+  # Same swap as GAIE: fine-tuning replaces the Sep. 2026 model-selection eval.
   bullets:
+  - lora-fine-tuning
   - cache-augmented-generation
-  - eval-driven-model-selection
   tech: vLLM, Qwen3.5, FastAPI, Redis, Kubernetes, React
 - project: papit-token-pruning
   framing: compact

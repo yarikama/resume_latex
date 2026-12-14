@@ -3,8 +3,8 @@ education:
 - rice
 - nycu
 open_source:
-- vllm
-- llamaindex
+- inference
+- agent-frameworks
 awards:
 - presidential-hackathon
 - golden-peak
