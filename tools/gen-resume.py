@@ -225,7 +225,13 @@ def lines_tex(ids, table, what):
         if i not in table:
             sys.exit(f"error: no {what} '{i}' in data/sections.yml")
         e = table[i]
-        out.append(linked(e["name"], e.get("url")) + " - " + md2tex(e["text"].strip()))
+        text = md2tex(e["text"].strip())
+        # `links` puts the links on names inside the text, for a line whose title is a category
+        for name, url in (e.get("links") or {}).items():
+            if md2tex(name) not in text:
+                sys.exit(f"error: {what} '{i}': link name '{name}' is not in its text")
+            text = text.replace(md2tex(name), linked(name, url), 1)
+        out.append(linked(e["name"], e.get("url")) + " - " + text)
     return "  " + "\n  \\\\ ".join(out) + "%"
 
 

@@ -4,10 +4,13 @@ summary: gaie-oss
 experience:
 - job: google-intern
   title: Software Engineering Intern
+  # Agents lead on the GAIE page (Henry, 2026-12-13): 86% of the 51 GAIE JDs
+  # ask for agents or tool use, and the summary promises LLM agents. INFRA keeps
+  # the causal order (the test infrastructure first, the triage that runs on it).
   bullets:
+  - agentic-failure-triage
   - integration-test-infrastructure
   - protobuf-driven-coverage
-  - agentic-failure-triage
 - job: maiagent-lead
   title: Generative AI Team Lead
   bullets:
@@ -22,8 +25,11 @@ experience:
 projects:
 - project: yarikama-com
   framing: llm-qa
+  # Fine-tuning leads: the strongest result, live since 2026-12-13. It replaces
+  # eval-driven-model-selection, whose 40-question numbers date from Sep. 2026;
+  # the fine-tuning bullet carries the eval story with the larger, newer set.
   bullets:
+  - lora-fine-tuning
   - cache-augmented-generation
-  - eval-driven-model-selection
   - inference-under-8-gb
 skills: gaie

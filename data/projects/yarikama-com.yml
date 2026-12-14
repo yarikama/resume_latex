@@ -14,7 +14,7 @@ team: >-
 status: claimable
 tech: >-
   FastAPI, SQLAlchemy 2 (asyncio, psycopg 3), Alembic, PostgreSQL 17 (CloudNativePG), Redis (Lua scripts,
-  Streams), MCP (Python SDK, streamable HTTP, OAuth 2.1), vLLM (structured outputs), Qwen3.5-4B AWQ,
+  Streams), MCP (Python SDK, streamable HTTP, OAuth 2.1), vLLM (structured outputs, multi-LoRA), Qwen3.5-4B AWQ, LoRA (PEFT, TRL),
   Qwen3.5-0.8B-Base, OpenTelemetry, Tempo, Prometheus, Alertmanager, Grafana, Loki, Alloy, k3s, Argo
   CD, Sealed Secrets, Traefik, Cloudflare Tunnel, Access and R2, NVIDIA time-slicing, dcgm-exporter,
   GitHub Actions, GHCR, uv, Ruff, pyright, pip-audit, pytest, coverage.py; React 19, TypeScript 6,
@@ -23,7 +23,7 @@ signals: >-
   Kubernetes, k3s, GitOps, Argo CD, CI/CD, GitHub Actions, observability, OpenTelemetry, Prometheus,
   Grafana, alerting, SRE, PostgreSQL, backups, disaster recovery, Redis, rate limiting, job queue,
   FastAPI, Python, asyncio, React, TypeScript, security, OAuth, OAuth 2.1, MCP, Model Context Protocol,
-  agent tooling, tool design, structured outputs, SSRF, upload sanitizing, LLM serving, vLLM, inference
+  agent tooling, tool design, structured outputs, SSRF, upload sanitizing, LLM serving, fine-tuning, LoRA, SFT, vLLM, inference
   optimization, quantization, KV cache, GPU scheduling, LLM evaluation, prompt injection, cache-augmented
   generation, streaming, latency, self-hosting, graph data model, recursive SQL, test coverage, accessibility,
   WCAG, SEO, vulnerability management, patching, incident response, 3D visualization
@@ -52,14 +52,19 @@ constraints:
   end is hosted on Vercel, never on the cluster.
 - No user, visitor or traffic number, in any form.
 - >-
-  Nothing was trained. Fine-tuning, DPO and GRPO are roadmap items: suggestion outcomes are logged
-  for later training, and no acceptance rate is ever claimed.
+  Fine-tuning (Henry, 2026-12-13): the Ask chat model is LoRA fine-tuned (SFT) and has answered
+  visitors since 2026-12-13. Claim exactly that: one SFT adapter, live. DPO and GRPO are still roadmap
+  items, and the autocomplete model was never trained: its suggestion outcomes are logged for later
+  training, and no acceptance rate is ever claimed. The training data came from an open-weight teacher
+  model (Qwen3.8-27B), never from Claude.
 - >-
   Every eval number dates from model selection on Sep. 30, 2026: the 3-model comparison ran prompt
   v1, and the chosen model was rerun on prompt v2. Anchor them in time ("at model selection") and
   never present them as the live chat's current quality. The one exception is the Notes on demand
   facet, whose numbers come from a 47-question run on Nov. 11, 2026; they stay inside that facet and
-  are anchored to that date.
+  are anchored to that date. The second exception is the LoRA Fine-Tuning facet: its 68% and 91% come
+  from a 606-question set run in Dec. 2026 (67.8% for the production model, 90.7% for the adapter now
+  live, Gemma 4 31B as judge, averaged over 3 runs), and they never mix with the 40-question numbers.
 - >-
   Notes on demand is a fallback that switches on by itself only when the full prompt exceeds its budget
   (ASK_SUMMARIZE_NOTES is off by default and production does not set it). On Nov. 11, 2026 the full
@@ -76,7 +81,9 @@ constraints:
   The front-end test count is dominated by the explainer pages' model tests (1,895 of 2,246). Quote
   it only with that context available; see the Front end facet.
 - >-
-  The eval sets are hand-written: 40 chat questions, and 40 cut points from 4 of Henry's own notes
+  The 606-question fine-tuning set is Henry's own: 53 written by hand, the rest proposed by an open
+  model and kept or dropped by him one by one. Never call it a benchmark or hand-written; it is kept out
+  of the training data, rewordings included. The model-selection eval sets are hand-written: 40 chat questions, and 40 cut points from 4 of Henry's own notes
   for autocomplete. Never "held-out", never a benchmark dataset.
 - >-
   Citation accuracy is over the 30 answerable questions: 29/30 (96.7%) for Qwen3.5-4B under both prompts,
@@ -384,6 +391,34 @@ facets:
     - evaluation
     - GenAI
     name: Eval-driven model selection
+  lora-fine-tuning:
+    label: LoRA Fine-Tuning
+    link: https://www.yarikama.com/notes/fine-tuning-my-4b-chatbot-from-68-to-91
+    text: >-
+      Distilled a 27B open-weight teacher into the live 4-bit chat model through SFT on **3,380** filtered
+      conversations, raising its score on a **606-question** eval from **68%** to **91%**, live with
+      one-line rollback
+    evidence: >-
+      homelab docs/20-ask-finetune-plan.md:3 (live since 2026-12-13 01:49 UTC), :43-51 (606 questions,
+      Gemma 4 31B judge, 3 runs averaged: production AWQ 67.8%, adapter C 90.7%), :33 (3,380 training
+      conversations after filtering); apps/llm/vllm-ask.yaml (--lora-modules ask-sft, adapter fetched
+      from R2 and checked by SHA-256); apps/website-backend/kustomization.yaml (ASK_MODEL=ask-sft, the
+      one-line switch back); homelab PRs #12 and #13; ask-ft-log/LOG.md
+    note: >-
+      Goal: train behavior, not content. The bad answers were manners (a Chinese question refused in
+      English, speaking as if the bot were Henry, off-topic answers), and facts stay in the prompt so
+      they never go stale in the weights. Interview detail, not for the page: rank 16 on every linear
+      layer, 32.5M parameters (0.77%), 2 epochs at 1e-4, 2.5 h on one RTX 5090; trained on the 4-bit
+      weights unpacked to full precision, so quantization cost the tuned model 1.2 points against 8.8
+      for the untouched one; follow-ups 78.3% to 96.1%; whole answer median 0.49 s to 0.38 s, with
+      answers 30% shorter. Stack: PyTorch, Transformers, PEFT, TRL. Questions about the assistant itself
+      are still the weakest kind (78.7%).
+    angles:
+    - GenAI
+    - fine-tuning
+    - evaluation
+    - LLM serving
+    name: LoRA fine-tuning
   grounding-and-injection-defense:
     label: Grounding & Injection Defense
     name: Grounding and injection defense
