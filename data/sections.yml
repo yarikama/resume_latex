@@ -63,22 +63,25 @@ awards:
     name: 23rd Golden Peak Award (2025)
     text: Outstanding Commercial Product, MaiAgent AI Platform
 open_source:
-  # A line's title is the kind of work; `links` puts each project's link on its name in the text.
+  # A line opens with its linked project names; `links` puts each link on its name in the text.
   # Star counts read from GitHub on 2026-12-14.
   inference:
-    name: Inference
     # 8 in vLLM, 1 in Transformers: huggingface/transformers#51947, merged 2026-12-14. It fixed a LLaVA
     # forward crash when the caller selects hidden-state layers, and made Molmo2 and Molmo3 keep only
     # the ViT layers they use. No speed or memory number was measured for either project: claim none.
+    # "10+ models" counts 12 named in merged PRs: Qwen3-VL, InternVL3, Ovis2.5, Nemotron Nano VL, Muse
+    # Spark Open, Kimi-VL, Pixtral, Step3-VL (vLLM input fixes), Cosmos3-Edge (vLLM), LLaVA, Molmo2 and
+    # Molmo3 (Transformers). The GPU preprocessing is Cosmos3-Edge alone: say so if asked, never that
+    # it covers 10+ models. Wording chosen by Henry, 2026-12-14.
     links:
       vLLM (98K+ stars): https://github.com/vllm-project/vllm/pulls?q=is:pr+is:merged+author:yarikama
       Transformers (169K+ stars): https://github.com/huggingface/transformers/pulls?q=is:pr+is:merged+author:yarikama
     text: >-
-      9 merged PRs to vLLM (98K+ stars) and Transformers (169K+ stars): multimodal input fixes for
-      Qwen3-VL, InternVL3, LLaVA
+      vLLM (98K+ stars) and Transformers (169K+ stars) - 9 merged PRs: multimodal input fixes and GPU preprocessing
+      across 10+ models
   agent-frameworks:
-    name: Agent Frameworks
     links:
       LlamaIndex (53K+ stars): https://github.com/run-llama/llama_index/pulls?q=is:pr+is:merged+author:yarikama
     text: >-
-      14 merged PRs to LlamaIndex (53K+ stars): AWS Bedrock, Claude, Elasticsearch, Cohere, OpenAI, MCP client
+      LlamaIndex (53K+ stars) - 14 merged PRs across AWS Bedrock, Claude, Elasticsearch, Cohere, OpenAI and MCP client
+      integrations
