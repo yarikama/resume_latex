@@ -33,7 +33,8 @@ skills:
     Fullstack: Django, FastAPI, React
   - Databases: PostgreSQL, MongoDB, Redis, Milvus, Elasticsearch
     Tools: git, Docker, Kubernetes, GitHub Actions, Nginx
-  - Data Science: numpy, pandas, scikit-learn, PyTorch, JAX
+  - ML: PyTorch, JAX, scikit-learn, pandas, numpy
+    Fine-tuning: LoRA, PEFT, TRL
     AWS: Bedrock, EMR, EC2, S3, RDS, ElastiCache, SageMaker
   infra:
   - Languages: Python, C/C++, Java, TypeScript, Shell
@@ -66,16 +67,15 @@ open_source:
   # Star counts read from GitHub on 2026-12-14.
   inference:
     name: Inference
+    # 8 in vLLM, 1 in Transformers: huggingface/transformers#51947, merged 2026-12-14. It fixed a LLaVA
+    # forward crash when the caller selects hidden-state layers, and made Molmo2 and Molmo3 keep only
+    # the ViT layers they use. No speed or memory number was measured for either project: claim none.
     links:
       vLLM (98K+ stars): https://github.com/vllm-project/vllm/pulls?q=is:pr+is:merged+author:yarikama
-    # huggingface/transformers#51947 was approved but still open on 2026-12-14. Once it shows as
-    # merged, add the link below and use this text; do not claim it before then:
-    #   Transformers (169K+ stars): https://github.com/huggingface/transformers/pulls?q=is:pr+is:merged+author:yarikama
-    #   9 merged PRs to vLLM (98K+ stars) and Transformers (169K+ stars): multimodal input fixes for
-    #   Qwen3-VL, InternVL3, LLaVA
+      Transformers (169K+ stars): https://github.com/huggingface/transformers/pulls?q=is:pr+is:merged+author:yarikama
     text: >-
-      8 merged PRs to vLLM (98K+ stars): multimodal fixes for Qwen3-VL, InternVL3, GPU-side
-      normalization for Cosmos3-Edge
+      9 merged PRs to vLLM (98K+ stars) and Transformers (169K+ stars): multimodal input fixes for
+      Qwen3-VL, InternVL3, LLaVA
   agent-frameworks:
     name: Agent Frameworks
     links:
