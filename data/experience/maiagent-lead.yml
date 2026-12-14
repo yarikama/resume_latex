@@ -27,7 +27,7 @@ facets:
   roadmap-leadership:
     label: Roadmap & Leadership
     text: >-
-      Led a **3–5** person Generative AI team and set the product roadmap for a 10-person startup,
+      Led a **5-person** Generative AI team and set the product roadmap for a 10-person startup,
       taking Agentic RAG, Artifact Generation, a Tagging & Permission System, and Information Retrieval
       from feasibility evaluation to production
     evidence: cv.md Technical Roadmap & Leadership bullet. Label shortened 2026-12-11.
@@ -100,7 +100,10 @@ constraints:
 - >-
   The LlamaIndex pull requests were done on Henry's own time. Never write "at" or "while at" the company
   for them. Every resume has an Open Source section, and they go there.
-- Team size is 3 to 5 people in a 10-person startup.
+- >-
+  Team size ranged from 3 to 5 people in a 10-person startup, changing as members left or moved teams.
+  The page says 5, its largest size (Henry, 2026-12-14). Asked in an interview, say it grew to five;
+  never that it was five throughout.
 - >-
   Cloud operations: the verbs are "helped run", "took part" and "joined decisions"; never "owned",
   "architected", "led" or "managed" (reason in the private note).
